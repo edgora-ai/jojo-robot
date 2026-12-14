@@ -1,0 +1,224 @@
+<mujoco model="JoJo A2 · stability chassis">
+  <compiler angle="radian" inertiafromgeom="false" autolimits="true" />
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" solver="Newton" cone="elliptic" impratio="5" tolerance="1e-10" />
+  <statistic center="0 0 0.16" extent="0.85" />
+  <visual>
+    <global azimuth="154" elevation="-17" offwidth="1280" offheight="800" fovy="38" />
+    <headlight ambient="0.48 0.48 0.5" diffuse="0.35 0.35 0.35" specular="0.15 0.15 0.15" />
+    <map znear="0.004" zfar="12" shadowscale="0.65" />
+    <quality shadowsize="2048" offsamples="4" />
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" width="128" height="768" rgb1="0.41 0.58 0.76" rgb2="0.84 0.9 0.96" />
+    <texture type="2d" name="grid" builtin="checker" width="512" height="512" rgb1="0.8 0.844 0.9" rgb2="0.745 0.791 0.85" />
+    <material name="floor" texture="grid" texrepeat="5 5" texuniform="true" reflectance="0.04" />
+    <mesh name="chassis_Mist" file="assets/chassis_Mist.msh" inertia="shell" />
+    <material name="chassis_Mist" rgba="1 0.5373 0.7765 0.56" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_Organza" file="assets/chassis_Organza.msh" inertia="shell" />
+    <material name="chassis_Organza" rgba="1 0.4 0.6902 0.62" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_Petticoat" file="assets/chassis_Petticoat.msh" inertia="shell" />
+    <material name="chassis_Petticoat" rgba="0.9294 0.3333 0.6196 0.85" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_Pixels_L" file="assets/chassis_Pixels_L.msh" inertia="shell" />
+    <texture name="chassis_Pixels_L" type="2d" file="assets/eye_L.png" />
+    <material name="chassis_Pixels_L" rgba="1 1 1 1" specular="0.04" shininess="0.35" texture="chassis_Pixels_L" emission="0.24" />
+    <mesh name="chassis_Pixels_R" file="assets/chassis_Pixels_R.msh" inertia="shell" />
+    <texture name="chassis_Pixels_R" type="2d" file="assets/eye_R.png" />
+    <material name="chassis_Pixels_R" rgba="1 1 1 1" specular="0.04" shininess="0.35" texture="chassis_Pixels_R" emission="0.24" />
+    <mesh name="chassis_board" file="assets/chassis_board.msh" inertia="shell" />
+    <material name="chassis_board" rgba="0.1137 0.5725 0.5333 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_bodice" file="assets/chassis_bodice.msh" inertia="shell" />
+    <material name="chassis_bodice" rgba="1 0.3608 0.6235 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_brass" file="assets/chassis_brass.msh" inertia="shell" />
+    <material name="chassis_brass" rgba="0.851 0.5765 0.3647 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_brow" file="assets/chassis_brow.msh" inertia="shell" />
+    <material name="chassis_brow" rgba="0.6157 0.2824 0.1529 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_cell" file="assets/chassis_cell.msh" inertia="shell" />
+    <material name="chassis_cell" rgba="1 0.5961 0.2784 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_down" file="assets/chassis_down.msh" inertia="shell" />
+    <material name="chassis_down" rgba="1 0.8157 0.3216 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_felt" file="assets/chassis_felt.msh" inertia="shell" />
+    <material name="chassis_felt" rgba="0.1451 0.0902 0.149 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_glass" file="assets/chassis_glass.msh" inertia="shell" />
+    <material name="chassis_glass" rgba="0.1098 0.051 0.1569 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_glint" file="assets/chassis_glint.msh" inertia="shell" />
+    <material name="chassis_glint" rgba="1 0.8863 1 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_honey" file="assets/chassis_honey.msh" inertia="shell" />
+    <material name="chassis_honey" rgba="0.9882 0.6588 0.1569 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_ink" file="assets/chassis_ink.msh" inertia="shell" />
+    <material name="chassis_ink" rgba="0.1882 0.1529 0.2118 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_ivory" file="assets/chassis_ivory.msh" inertia="shell" />
+    <material name="chassis_ivory" rgba="1 0.9804 1 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_liner" file="assets/chassis_liner.msh" inertia="shell" />
+    <material name="chassis_liner" rgba="0.2902 0.1098 0.1725 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_mandarin" file="assets/chassis_mandarin.msh" inertia="shell" />
+    <material name="chassis_mandarin" rgba="1 0.5412 0.0902 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_mesh" file="assets/chassis_mesh.msh" inertia="shell" />
+    <material name="chassis_mesh" rgba="0.5098 0.3804 0.4353 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_metal" file="assets/chassis_metal.msh" inertia="shell" />
+    <material name="chassis_metal" rgba="0.5059 0.4667 0.5255 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_mouth" file="assets/chassis_mouth.msh" inertia="shell" />
+    <material name="chassis_mouth" rgba="0.3529 0.0431 0.1333 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_petal" file="assets/chassis_petal.msh" inertia="shell" />
+    <material name="chassis_petal" rgba="0.9882 0.3922 0.6196 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_piping" file="assets/chassis_piping.msh" inertia="shell" />
+    <material name="chassis_piping" rgba="1 0.5765 0.7451 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_primrose" file="assets/chassis_primrose.msh" inertia="shell" />
+    <material name="chassis_primrose" rgba="1 0.8941 0.549 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_rose" file="assets/chassis_rose.msh" inertia="shell" />
+    <material name="chassis_rose" rgba="0.9216 0.2706 0.5137 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_rouge" file="assets/chassis_rouge.msh" inertia="shell" />
+    <material name="chassis_rouge" rgba="1 0.3882 0.5333 0.53" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_servo" file="assets/chassis_servo.msh" inertia="shell" />
+    <material name="chassis_servo" rgba="0.2549 0.2549 0.3255 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_sun" file="assets/chassis_sun.msh" inertia="shell" />
+    <material name="chassis_sun" rgba="1 0.7608 0.1373 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_tire" file="assets/chassis_tire.msh" inertia="shell" />
+    <material name="chassis_tire" rgba="0.2196 0.149 0.2078 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_tongue" file="assets/chassis_tongue.msh" inertia="shell" />
+    <material name="chassis_tongue" rgba="0.9647 0.2902 0.3804 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_vermilion" file="assets/chassis_vermilion.msh" inertia="shell" />
+    <material name="chassis_vermilion" rgba="0.9647 0.4157 0.0314 1" specular="0.22" shininess="0.35" />
+    <mesh name="chassis_zest" file="assets/chassis_zest.msh" inertia="shell" />
+    <material name="chassis_zest" rgba="1 0.5647 0.0824 1" specular="0.22" shininess="0.35" />
+    <mesh name="left_arm_ink" file="assets/left_arm_ink.msh" inertia="shell" />
+    <material name="left_arm_ink" rgba="0.1882 0.1529 0.2118 1" specular="0.22" shininess="0.35" />
+    <mesh name="left_arm_metal" file="assets/left_arm_metal.msh" inertia="shell" />
+    <material name="left_arm_metal" rgba="0.5059 0.4667 0.5255 1" specular="0.22" shininess="0.35" />
+    <mesh name="left_arm_silver" file="assets/left_arm_silver.msh" inertia="shell" />
+    <material name="left_arm_silver" rgba="0.7765 0.7569 0.7882 1" specular="0.22" shininess="0.35" />
+    <mesh name="left_wheel_brass" file="assets/left_wheel_brass.msh" inertia="shell" />
+    <material name="left_wheel_brass" rgba="0.851 0.5765 0.3647 1" specular="0.22" shininess="0.35" />
+    <mesh name="left_wheel_ink" file="assets/left_wheel_ink.msh" inertia="shell" />
+    <material name="left_wheel_ink" rgba="0.1882 0.1529 0.2118 1" specular="0.22" shininess="0.35" />
+    <mesh name="left_wheel_metal" file="assets/left_wheel_metal.msh" inertia="shell" />
+    <material name="left_wheel_metal" rgba="0.5059 0.4667 0.5255 1" specular="0.22" shininess="0.35" />
+    <mesh name="left_wheel_tire" file="assets/left_wheel_tire.msh" inertia="shell" />
+    <material name="left_wheel_tire" rgba="0.2196 0.149 0.2078 1" specular="0.22" shininess="0.35" />
+    <mesh name="right_arm_ink" file="assets/right_arm_ink.msh" inertia="shell" />
+    <material name="right_arm_ink" rgba="0.1882 0.1529 0.2118 1" specular="0.22" shininess="0.35" />
+    <mesh name="right_arm_metal" file="assets/right_arm_metal.msh" inertia="shell" />
+    <material name="right_arm_metal" rgba="0.5059 0.4667 0.5255 1" specular="0.22" shininess="0.35" />
+    <mesh name="right_arm_silver" file="assets/right_arm_silver.msh" inertia="shell" />
+    <material name="right_arm_silver" rgba="0.7765 0.7569 0.7882 1" specular="0.22" shininess="0.35" />
+    <mesh name="right_wheel_brass" file="assets/right_wheel_brass.msh" inertia="shell" />
+    <material name="right_wheel_brass" rgba="0.851 0.5765 0.3647 1" specular="0.22" shininess="0.35" />
+    <mesh name="right_wheel_ink" file="assets/right_wheel_ink.msh" inertia="shell" />
+    <material name="right_wheel_ink" rgba="0.1882 0.1529 0.2118 1" specular="0.22" shininess="0.35" />
+    <mesh name="right_wheel_metal" file="assets/right_wheel_metal.msh" inertia="shell" />
+    <material name="right_wheel_metal" rgba="0.5059 0.4667 0.5255 1" specular="0.22" shininess="0.35" />
+    <mesh name="right_wheel_tire" file="assets/right_wheel_tire.msh" inertia="shell" />
+    <material name="right_wheel_tire" rgba="0.2196 0.149 0.2078 1" specular="0.22" shininess="0.35" />
+  </asset>
+  <worldbody>
+    <light pos="0.5 -0.6 1.7" dir="-0.3 0.35 -1" diffuse="0.46 0.44 0.42" specular="0.25 0.25 0.25" directional="true" />
+    <geom type="plane" name="floor" size="0 0 0.1" material="floor" />
+    <body name="chassis" pos="0 0 0">
+      <inertial pos="-0.0361711409396 0 0.122365771812" mass="1.49" fullinertia="0.00929373676895 0.00977192951342 0.00398428830698 0 -0.000876943271812 0" />
+      <freejoint name="root" />
+      <geom name="shell" type="ellipsoid" size="0.088 0.088 0.123" group="3" rgba="0.14 0.59 0.81 0.68" pos="-0.036 0 0.177" />
+      <geom name="beak" type="ellipsoid" size="0.024 0.032 0.018" group="3" rgba="0.14 0.59 0.81 0.68" pos="0.062 0 0.19" />
+      <geom name="ballast" type="box" size="0.012 0.0231 0.008" group="3" rgba="0.14 0.59 0.81 0.68" pos="-0.071 0 0.0325" />
+      <geom name="follower" type="sphere" size="0.009525" group="3" rgba="0.14 0.59 0.81 0.68" pos="-0.093 0 0.009525" />
+      <camera name="bow" pos="-0.017049999 0 0.3135" xyaxes="0 -1 0 0 0 1" fovy="40" />
+      <site name="imu" pos="-0.036 0 0.095" size="0.002" group="4" />
+      <geom name="left_boot" type="box" size="0.04 0.019 0.015" group="3" rgba="0.14 0.59 0.81 0.68" pos="-0.008 0.034 0.034" />
+      <site name="left_toe" pos="0.044 0.034 0.04" zaxis="1 0 0" size="0.002" group="4" />
+      <body name="left_wheel" pos="0 0.054 0.02">
+        <inertial pos="0 0 0" mass="0.03" fullinertia="3.1225e-06 6e-06 3.1225e-06 0 0 0" />
+        <joint name="left_wheel" type="hinge" axis="0 1 0" damping="4e-05" armature="2e-05" />
+        <geom name="left_wheel" type="cylinder" size="0.02 0.0035" group="3" rgba="0.14 0.59 0.81 0.68" zaxis="0 1 0" />
+        <geom name="view_left_wheel_brass" type="mesh" mesh="left_wheel_brass" material="left_wheel_brass" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom name="view_left_wheel_ink" type="mesh" mesh="left_wheel_ink" material="left_wheel_ink" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom name="view_left_wheel_metal" type="mesh" mesh="left_wheel_metal" material="left_wheel_metal" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom name="view_left_wheel_tire" type="mesh" mesh="left_wheel_tire" material="left_wheel_tire" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      </body>
+      <geom name="right_boot" type="box" size="0.04 0.019 0.015" group="3" rgba="0.14 0.59 0.81 0.68" pos="-0.008 -0.034 0.034" />
+      <site name="right_toe" pos="0.044 -0.034 0.04" zaxis="1 0 0" size="0.002" group="4" />
+      <body name="right_wheel" pos="0 -0.054 0.02">
+        <inertial pos="0 0 0" mass="0.03" fullinertia="3.1225e-06 6e-06 3.1225e-06 0 0 0" />
+        <joint name="right_wheel" type="hinge" axis="0 1 0" damping="4e-05" armature="2e-05" />
+        <geom name="right_wheel" type="cylinder" size="0.02 0.0035" group="3" rgba="0.14 0.59 0.81 0.68" zaxis="0 1 0" />
+        <geom name="view_right_wheel_brass" type="mesh" mesh="right_wheel_brass" material="right_wheel_brass" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom name="view_right_wheel_ink" type="mesh" mesh="right_wheel_ink" material="right_wheel_ink" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom name="view_right_wheel_metal" type="mesh" mesh="right_wheel_metal" material="right_wheel_metal" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom name="view_right_wheel_tire" type="mesh" mesh="right_wheel_tire" material="right_wheel_tire" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      </body>
+      <body name="left_arm" pos="-3.7769e-05 0.089009651 0.185">
+        <inertial pos="0.004037769 0.022990349 0.024" mass="0.05" fullinertia="2.85666666667e-05 1.95e-05 1.17666666667e-05 0 0 -1.92592994439e-35" />
+        <joint name="left_arm" type="hinge" axis="0.37460679 0.92718369 0" range="-0.314159265359 0.314159265359" armature="3e-05" />
+        <geom name="left_arm_upper" type="capsule" size="0.007" group="3" rgba="0.14 0.59 0.81 0.68" fromto="0 0 0 0.003037769 0.012990349 0.0118" />
+        <geom name="left_arm_lower" type="capsule" size="0.01" group="3" rgba="0.14 0.59 0.81 0.68" fromto="0.003037769 0.012990349 0.0118 0.004037769 0.048990349 0.056" />
+        <geom name="view_left_arm_ink" type="mesh" mesh="left_arm_ink" material="left_arm_ink" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom name="view_left_arm_metal" type="mesh" mesh="left_arm_metal" material="left_arm_metal" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom name="view_left_arm_silver" type="mesh" mesh="left_arm_silver" material="left_arm_silver" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      </body>
+      <body name="right_arm" pos="-3.7769e-05 -0.089009651 0.185">
+        <inertial pos="0.004037769 -0.022990349 0.024" mass="0.05" fullinertia="2.85666666667e-05 1.95e-05 1.17666666667e-05 0 0 1.92592994439e-35" />
+        <joint name="right_arm" type="hinge" axis="0.37460679 -0.92718369 0" range="-0.314159265359 0.314159265359" armature="3e-05" />
+        <geom name="right_arm_upper" type="capsule" size="0.007" group="3" rgba="0.14 0.59 0.81 0.68" fromto="0 0 0 0.003037769 -0.012990349 0.0118" />
+        <geom name="right_arm_lower" type="capsule" size="0.01" group="3" rgba="0.14 0.59 0.81 0.68" fromto="0.003037769 -0.012990349 0.0118 0.004037769 -0.048990349 0.056" />
+        <geom name="view_right_arm_ink" type="mesh" mesh="right_arm_ink" material="right_arm_ink" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom name="view_right_arm_metal" type="mesh" mesh="right_arm_metal" material="right_arm_metal" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom name="view_right_arm_silver" type="mesh" mesh="right_arm_silver" material="right_arm_silver" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      </body>
+      <geom name="view_chassis_Mist" type="mesh" mesh="chassis_Mist" material="chassis_Mist" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_Organza" type="mesh" mesh="chassis_Organza" material="chassis_Organza" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_Petticoat" type="mesh" mesh="chassis_Petticoat" material="chassis_Petticoat" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_Pixels_L" type="mesh" mesh="chassis_Pixels_L" material="chassis_Pixels_L" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_Pixels_R" type="mesh" mesh="chassis_Pixels_R" material="chassis_Pixels_R" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_board" type="mesh" mesh="chassis_board" material="chassis_board" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_bodice" type="mesh" mesh="chassis_bodice" material="chassis_bodice" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_brass" type="mesh" mesh="chassis_brass" material="chassis_brass" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_brow" type="mesh" mesh="chassis_brow" material="chassis_brow" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_cell" type="mesh" mesh="chassis_cell" material="chassis_cell" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_down" type="mesh" mesh="chassis_down" material="chassis_down" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_felt" type="mesh" mesh="chassis_felt" material="chassis_felt" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_glass" type="mesh" mesh="chassis_glass" material="chassis_glass" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_glint" type="mesh" mesh="chassis_glint" material="chassis_glint" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_honey" type="mesh" mesh="chassis_honey" material="chassis_honey" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_ink" type="mesh" mesh="chassis_ink" material="chassis_ink" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_ivory" type="mesh" mesh="chassis_ivory" material="chassis_ivory" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_liner" type="mesh" mesh="chassis_liner" material="chassis_liner" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_mandarin" type="mesh" mesh="chassis_mandarin" material="chassis_mandarin" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_mesh" type="mesh" mesh="chassis_mesh" material="chassis_mesh" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_metal" type="mesh" mesh="chassis_metal" material="chassis_metal" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_mouth" type="mesh" mesh="chassis_mouth" material="chassis_mouth" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_petal" type="mesh" mesh="chassis_petal" material="chassis_petal" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_piping" type="mesh" mesh="chassis_piping" material="chassis_piping" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_primrose" type="mesh" mesh="chassis_primrose" material="chassis_primrose" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_rose" type="mesh" mesh="chassis_rose" material="chassis_rose" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_rouge" type="mesh" mesh="chassis_rouge" material="chassis_rouge" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_servo" type="mesh" mesh="chassis_servo" material="chassis_servo" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_sun" type="mesh" mesh="chassis_sun" material="chassis_sun" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_tire" type="mesh" mesh="chassis_tire" material="chassis_tire" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_tongue" type="mesh" mesh="chassis_tongue" material="chassis_tongue" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_vermilion" type="mesh" mesh="chassis_vermilion" material="chassis_vermilion" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="view_chassis_zest" type="mesh" mesh="chassis_zest" material="chassis_zest" pos="0 0 0" group="2" contype="0" conaffinity="0" mass="0" />
+    </body>
+  </worldbody>
+  <contact>
+    <pair geom1="floor" geom2="follower" condim="3" friction="0 0 0.0001 0.0001 0.0001" solref="0.006 1" solimp="0.96 0.99 0.001" />
+    <pair geom1="floor" geom2="left_wheel" condim="3" friction="0.6 0.6 0.0001 0.0001 0.0001" solref="0.006 1" solimp="0.96 0.99 0.001" />
+    <pair geom1="floor" geom2="right_wheel" condim="3" friction="0.6 0.6 0.0001 0.0001 0.0001" solref="0.006 1" solimp="0.96 0.99 0.001" />
+    <pair geom1="shell" geom2="left_arm_upper" />
+    <pair geom1="shell" geom2="left_arm_lower" />
+    <pair geom1="shell" geom2="right_arm_upper" />
+    <pair geom1="shell" geom2="right_arm_lower" />
+  </contact>
+  <actuator>
+    <velocity name="left_wheel" joint="left_wheel" kv="0.018" forcerange="-0.04 0.04" ctrlrange="-6.35 6.35" />
+    <velocity name="right_wheel" joint="right_wheel" kv="0.018" forcerange="-0.04 0.04" ctrlrange="-6.35 6.35" />
+    <position name="left_arm" joint="left_arm" kp="0.5" kv="0.016" forcerange="-0.1 0.1" ctrlrange="-0.314159265359 0.314159265359" />
+    <position name="right_arm" joint="right_arm" kp="0.5" kv="0.016" forcerange="-0.1 0.1" ctrlrange="-0.314159265359 0.314159265359" />
+  </actuator>
+  <sensor>
+    <gyro name="gyro" site="imu" />
+    <accelerometer name="accelerometer" site="imu" />
+    <rangefinder name="left_range" site="left_toe" cutoff="2" />
+    <jointpos name="left_encoder" joint="left_wheel" />
+    <jointvel name="left_rad_s" joint="left_wheel" />
+    <rangefinder name="right_range" site="right_toe" cutoff="2" />
+    <jointpos name="right_encoder" joint="right_wheel" />
+    <jointvel name="right_rad_s" joint="right_wheel" />
+  </sensor>
+</mujoco>

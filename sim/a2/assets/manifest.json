@@ -1,0 +1,720 @@
+{
+  "revision": "A2",
+  "source_sha256": {
+    "JoJo_A2.blend": "5e7dc53025a6a8a200847dd36d5df80d481d78b751444b652e12ef49e2212612",
+    "JoJo_A2_core.step": "5483046a2806ea3335de7d25f93685caa0326d909b589ab641f061fdd746cbc0",
+    "checks.json": "023227050349f90fb3d59bb28a6d8664dcd7228c845f89c33377fdc67fa06111",
+    "packaging.json": "27bb99c33ffd629f9432023863c207323df70d04fbbfeb15754b83eba4a8e3aa",
+    "eye_L.png": "e9be62fb6929fa6b6d46ae10db82bd414b1492b491e3eefeaa773a135234a7c0",
+    "eye_R.png": "b249ba3b0f4bb895877590d6e362157ad4f60f304d9b0e5d285b369fa3b2bbb8",
+    "design.py": "8cfd8d76de647d425de81fbc5e8282c61401057f67984ae1b98328e5d757eca7"
+  },
+  "blender": "5.2.0 LTS",
+  "source_objects": 359,
+  "bounds_mm": [
+    [
+      -157.68991088867188,
+      -152.42141723632812,
+      0.0
+    ],
+    [
+      149.0889129638672,
+      155.0189666748047,
+      359.5655822753906
+    ]
+  ],
+  "frame": "m; +X forward, +Y robot left, +Z up; origin below axle",
+  "origins": {
+    "chassis": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "right_wheel": [
+      0.0,
+      -0.054,
+      0.02
+    ],
+    "right_arm": [
+      -3.7769e-05,
+      -0.089009651,
+      0.185
+    ],
+    "left_wheel": [
+      0.0,
+      0.054,
+      0.02
+    ],
+    "left_arm": [
+      -3.7769e-05,
+      0.089009651,
+      0.185
+    ]
+  },
+  "axes": {
+    "right_wheel": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "right_arm": [
+      0.37460679,
+      -0.92718369,
+      0.0
+    ],
+    "left_wheel": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "left_arm": [
+      0.37460679,
+      0.92718369,
+      0.0
+    ]
+  },
+  "wheel_radius": 0.02,
+  "wheel_width": 0.007,
+  "drive_y_blender_mm": -36.0,
+  "roller_clearance_mm": 8.0,
+  "ballast_volume_mm3": 17666.661929829686,
+  "ballast_center_m": [
+    -0.071,
+    0.0,
+    0.0325
+  ],
+  "follower": [
+    -0.093,
+    0.0,
+    0.009525
+  ],
+  "camera": [
+    -0.017049999,
+    0.0,
+    0.3135
+  ],
+  "fovy": 40,
+  "shoulder_degrees": [
+    -18,
+    18
+  ],
+  "skirt_radius": 0.19106460049020735,
+  "visual_only": {
+    "Toe_L": {
+      "center": [
+        0.019,
+        -0.023,
+        0.0185
+      ],
+      "radius": 0.0105
+    },
+    "HeelIn_L": {
+      "center": [
+        -0.038,
+        -0.023,
+        0.019
+      ],
+      "radius": 0.011
+    },
+    "HeelOut_L": {
+      "center": [
+        -0.038,
+        -0.051000000000000004,
+        0.019
+      ],
+      "radius": 0.011
+    },
+    "Toe_R": {
+      "center": [
+        0.019,
+        0.023,
+        0.0185
+      ],
+      "radius": 0.0105
+    },
+    "HeelIn_R": {
+      "center": [
+        -0.038,
+        0.023,
+        0.019
+      ],
+      "radius": 0.011
+    },
+    "HeelOut_R": {
+      "center": [
+        -0.038,
+        0.051000000000000004,
+        0.019
+      ],
+      "radius": 0.011
+    }
+  },
+  "meshes": [
+    {
+      "file": "chassis_Mist.msh",
+      "link": "chassis",
+      "rgba": [
+        1.0,
+        0.5373,
+        0.7765,
+        0.56
+      ],
+      "triangles": 25866,
+      "sha256": "12d848d2f5a6bdfe8b08d63db7a500ba5c94c1b53ba27b62aea2a86e3dc60ed5"
+    },
+    {
+      "file": "chassis_Organza.msh",
+      "link": "chassis",
+      "rgba": [
+        1.0,
+        0.4,
+        0.6902,
+        0.62
+      ],
+      "triangles": 26418,
+      "sha256": "9edb347cdfae255dbc73aa99d018845b7b21fc088335d885c94affcfa5f9a88e"
+    },
+    {
+      "file": "chassis_Petticoat.msh",
+      "link": "chassis",
+      "rgba": [
+        0.9294,
+        0.3333,
+        0.6196,
+        0.85
+      ],
+      "triangles": 24206,
+      "sha256": "395c831610bee909a44c5c6263cb1fd982bf6d3787fcaac96190a6a8ccda0c47"
+    },
+    {
+      "file": "chassis_Pixels_L.msh",
+      "link": "chassis",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "triangles": 256,
+      "sha256": "c3c4374995ba791beb2fd7b393ff64ff6187e3d2039dc5f7ad876d5a9f190291",
+      "texture": "eye_L.png"
+    },
+    {
+      "file": "chassis_Pixels_R.msh",
+      "link": "chassis",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "triangles": 256,
+      "sha256": "02c066bdec5bbabcc353e223e758455d2dd48e79ef3de98eb163beb418978d22",
+      "texture": "eye_R.png"
+    },
+    {
+      "file": "chassis_board.msh",
+      "link": "chassis",
+      "rgba": [
+        0.1137,
+        0.5725,
+        0.5333,
+        1.0
+      ],
+      "triangles": 530,
+      "sha256": "388837f8c54d830b593f6fdfc521e474d3ddccb89287b0792bf823349ad9819d"
+    },
+    {
+      "file": "chassis_bodice.msh",
+      "link": "chassis",
+      "rgba": [
+        1.0,
+        0.3608,
+        0.6235,
+        1.0
+      ],
+      "triangles": 13010,
+      "sha256": "a82af6cda349291c74de2712543427b1a0c8703aa5ea2da22e4fdb5b100e7559"
+    },
+    {
+      "file": "chassis_brass.msh",
+      "link": "chassis",
+      "rgba": [
+        0.851,
+        0.5765,
+        0.3647,
+        1.0
+      ],
+      "triangles": 3244,
+      "sha256": "266f1dd21890e6e8c5645b191a246687a46e355c127195ff3341f8d55286384e"
+    },
+    {
+      "file": "chassis_brow.msh",
+      "link": "chassis",
+      "rgba": [
+        0.6157,
+        0.2824,
+        0.1529,
+        1.0
+      ],
+      "triangles": 264,
+      "sha256": "e44a28b7354524a0a9f0739334e9450f6366619a1797b0ca53f3d04372e04751"
+    },
+    {
+      "file": "chassis_cell.msh",
+      "link": "chassis",
+      "rgba": [
+        1.0,
+        0.5961,
+        0.2784,
+        1.0
+      ],
+      "triangles": 172,
+      "sha256": "409ab176b88e9f339354ad05c20ed48643f4a46cc1d607c9f57e93322469da12"
+    },
+    {
+      "file": "chassis_down.msh",
+      "link": "chassis",
+      "rgba": [
+        1.0,
+        0.8157,
+        0.3216,
+        1.0
+      ],
+      "triangles": 7278,
+      "sha256": "ef60401dd039f3f96564763aa1a6d47d9a8964f15ebff735dd4c2db9df412d2b"
+    },
+    {
+      "file": "chassis_felt.msh",
+      "link": "chassis",
+      "rgba": [
+        0.1451,
+        0.0902,
+        0.149,
+        1.0
+      ],
+      "triangles": 90,
+      "sha256": "3b1cbd6b2fd8410fe3aae5f3a3763380096a13363a5d5853a033c6c99d486d39"
+    },
+    {
+      "file": "chassis_glass.msh",
+      "link": "chassis",
+      "rgba": [
+        0.1098,
+        0.051,
+        0.1569,
+        1.0
+      ],
+      "triangles": 142,
+      "sha256": "1a70cc46b1e623065bad69da34cf6aa8b91ffcbdd58092f521f045ce2b5151cf"
+    },
+    {
+      "file": "chassis_glint.msh",
+      "link": "chassis",
+      "rgba": [
+        1.0,
+        0.8863,
+        1.0,
+        1.0
+      ],
+      "triangles": 80,
+      "sha256": "19b1c303a37b3e89de58d65b673ac2f26a986f49991ab6e40512a1050a9fb8c3"
+    },
+    {
+      "file": "chassis_honey.msh",
+      "link": "chassis",
+      "rgba": [
+        0.9882,
+        0.6588,
+        0.1569,
+        1.0
+      ],
+      "triangles": 5590,
+      "sha256": "178f31e712e4699f7bd01b3f2e033bf5f1e4e0bff2f7bd04ac20ec113e28fa7f"
+    },
+    {
+      "file": "chassis_ink.msh",
+      "link": "chassis",
+      "rgba": [
+        0.1882,
+        0.1529,
+        0.2118,
+        1.0
+      ],
+      "triangles": 4674,
+      "sha256": "082caf1f4031dea2450c3e6db2f8b6a49c42bb1f3fccb47fc6bb27b98e7d516d"
+    },
+    {
+      "file": "chassis_ivory.msh",
+      "link": "chassis",
+      "rgba": [
+        1.0,
+        0.9804,
+        1.0,
+        1.0
+      ],
+      "triangles": 904,
+      "sha256": "3763f2953c43a049225f4ffae1349fcc03678a51842bcddae24fcaffabcccd47"
+    },
+    {
+      "file": "chassis_liner.msh",
+      "link": "chassis",
+      "rgba": [
+        0.2902,
+        0.1098,
+        0.1725,
+        1.0
+      ],
+      "triangles": 1728,
+      "sha256": "99007241af480e25ffc4f16fda07b1e4bc83c26544246c8b4191034e2a3981e1"
+    },
+    {
+      "file": "chassis_mandarin.msh",
+      "link": "chassis",
+      "rgba": [
+        1.0,
+        0.5412,
+        0.0902,
+        1.0
+      ],
+      "triangles": 9924,
+      "sha256": "c5894be538fb7a17e5902ca763630e0aaa934b350415a8afa5a9a59bff737d80"
+    },
+    {
+      "file": "chassis_mesh.msh",
+      "link": "chassis",
+      "rgba": [
+        0.5098,
+        0.3804,
+        0.4353,
+        1.0
+      ],
+      "triangles": 1020,
+      "sha256": "9e51589b02d4449c8a37f5a81cdfc834e97b8c7793a7a12eb9ae2e19e40f9040"
+    },
+    {
+      "file": "chassis_metal.msh",
+      "link": "chassis",
+      "rgba": [
+        0.5059,
+        0.4667,
+        0.5255,
+        1.0
+      ],
+      "triangles": 8572,
+      "sha256": "ff48d7f3099031957240340f84ae068c5851185a59b3b8c96ba1ccb4577858ed"
+    },
+    {
+      "file": "chassis_mouth.msh",
+      "link": "chassis",
+      "rgba": [
+        0.3529,
+        0.0431,
+        0.1333,
+        1.0
+      ],
+      "triangles": 880,
+      "sha256": "8200020821bb1c39a8ba4eb1762c6ee0c4d1ec2820ae186525cc5732c761a13a"
+    },
+    {
+      "file": "chassis_petal.msh",
+      "link": "chassis",
+      "rgba": [
+        0.9882,
+        0.3922,
+        0.6196,
+        1.0
+      ],
+      "triangles": 6944,
+      "sha256": "4244465a7d9b7b112b71254cbb5365be9cc4dc94d14c06c577fc44b7a186391d"
+    },
+    {
+      "file": "chassis_piping.msh",
+      "link": "chassis",
+      "rgba": [
+        1.0,
+        0.5765,
+        0.7451,
+        1.0
+      ],
+      "triangles": 2312,
+      "sha256": "e72a9ad746035a7405a6022bcc46dbdd1fcf5abffdbab3238e5cdeac14e790ef"
+    },
+    {
+      "file": "chassis_primrose.msh",
+      "link": "chassis",
+      "rgba": [
+        1.0,
+        0.8941,
+        0.549,
+        1.0
+      ],
+      "triangles": 21672,
+      "sha256": "1e0bc76c09909e660aca321d25ef17a7a3da905baa32630f1776170842a69ad8"
+    },
+    {
+      "file": "chassis_rose.msh",
+      "link": "chassis",
+      "rgba": [
+        0.9216,
+        0.2706,
+        0.5137,
+        1.0
+      ],
+      "triangles": 3700,
+      "sha256": "3465dcca051b3c14b21361db9b42c610aa95dbddb6c84f1de3d0fb70c3851c60"
+    },
+    {
+      "file": "chassis_rouge.msh",
+      "link": "chassis",
+      "rgba": [
+        1.0,
+        0.3882,
+        0.5333,
+        0.53
+      ],
+      "triangles": 748,
+      "sha256": "e9e5cd38adf9cb3abcb9339efb51ad0083028e18647fc21edc85194c70bcad54"
+    },
+    {
+      "file": "chassis_servo.msh",
+      "link": "chassis",
+      "rgba": [
+        0.2549,
+        0.2549,
+        0.3255,
+        1.0
+      ],
+      "triangles": 368,
+      "sha256": "03ff3ad27ff8ad17a2c488049902ac8d99b021e08254b5b7dfd4aaeec94b7c6c"
+    },
+    {
+      "file": "chassis_sun.msh",
+      "link": "chassis",
+      "rgba": [
+        1.0,
+        0.7608,
+        0.1373,
+        1.0
+      ],
+      "triangles": 23460,
+      "sha256": "6144d4d240d652c4aad5336a94c236c0172698045f5f8380623bd423bffe19cf"
+    },
+    {
+      "file": "chassis_tire.msh",
+      "link": "chassis",
+      "rgba": [
+        0.2196,
+        0.149,
+        0.2078,
+        1.0
+      ],
+      "triangles": 1850,
+      "sha256": "1cbb6e263cc56d818b19b86cc45d7c5199feb5ecad83da249b3ac88b778ee80e"
+    },
+    {
+      "file": "chassis_tongue.msh",
+      "link": "chassis",
+      "rgba": [
+        0.9647,
+        0.2902,
+        0.3804,
+        1.0
+      ],
+      "triangles": 142,
+      "sha256": "06fd15513fbd960b0cdc08f589ea387feaf958dd7ef3491dfbf77e8c1a599a6c"
+    },
+    {
+      "file": "chassis_vermilion.msh",
+      "link": "chassis",
+      "rgba": [
+        0.9647,
+        0.4157,
+        0.0314,
+        1.0
+      ],
+      "triangles": 1258,
+      "sha256": "6a86d0da772d70548984774077030b10b53a4e191bcd9f8e39b2cac43f25f41b"
+    },
+    {
+      "file": "chassis_zest.msh",
+      "link": "chassis",
+      "rgba": [
+        1.0,
+        0.5647,
+        0.0824,
+        1.0
+      ],
+      "triangles": 1384,
+      "sha256": "d9f94dc81d2e2e397690013c60761fb551a558ddf70716d776c096c2a5f8fd03"
+    },
+    {
+      "file": "left_arm_ink.msh",
+      "link": "left_arm",
+      "rgba": [
+        0.1882,
+        0.1529,
+        0.2118,
+        1.0
+      ],
+      "triangles": 842,
+      "sha256": "1ab952b12c90c7ef0378d2bf438719d4b45fcbf9d174110b1a4da1e4d6c57197"
+    },
+    {
+      "file": "left_arm_metal.msh",
+      "link": "left_arm",
+      "rgba": [
+        0.5059,
+        0.4667,
+        0.5255,
+        1.0
+      ],
+      "triangles": 776,
+      "sha256": "da48561beeff24c68355e23e6c494cd8ba7005131b93657d0c4de4ea59f943b8"
+    },
+    {
+      "file": "left_arm_silver.msh",
+      "link": "left_arm",
+      "rgba": [
+        0.7765,
+        0.7569,
+        0.7882,
+        1.0
+      ],
+      "triangles": 744,
+      "sha256": "3bff6c26ee45fbda34cab5339790a1e5e24c0af71478676359f1df4d4733ff78"
+    },
+    {
+      "file": "left_wheel_brass.msh",
+      "link": "left_wheel",
+      "rgba": [
+        0.851,
+        0.5765,
+        0.3647,
+        1.0
+      ],
+      "triangles": 98,
+      "sha256": "af0cf0d7c976fc5eb364220cb710fb751de0a01901467784a79ff416bc0d285a"
+    },
+    {
+      "file": "left_wheel_ink.msh",
+      "link": "left_wheel",
+      "rgba": [
+        0.1882,
+        0.1529,
+        0.2118,
+        1.0
+      ],
+      "triangles": 196,
+      "sha256": "997ca5e749d3b425dbab63af9c4cc2feb1f91c02eeef389645f29f9ef1f199cc"
+    },
+    {
+      "file": "left_wheel_metal.msh",
+      "link": "left_wheel",
+      "rgba": [
+        0.5059,
+        0.4667,
+        0.5255,
+        1.0
+      ],
+      "triangles": 98,
+      "sha256": "57f62d4f39b9cb9116fe61f6c0c524d73c1d52bbd9c4d9adde6352d420c568cd"
+    },
+    {
+      "file": "left_wheel_tire.msh",
+      "link": "left_wheel",
+      "rgba": [
+        0.2196,
+        0.149,
+        0.2078,
+        1.0
+      ],
+      "triangles": 272,
+      "sha256": "4ef558d8edc39fc2a0ec2ce4ed0a56454780cfdb73d6881470bb78722599dc70"
+    },
+    {
+      "file": "right_arm_ink.msh",
+      "link": "right_arm",
+      "rgba": [
+        0.1882,
+        0.1529,
+        0.2118,
+        1.0
+      ],
+      "triangles": 842,
+      "sha256": "c8623b9a10da920d3a3e60665fc4aa1b84a6b6e30f29c5f7e0e8d8a20917eaf9"
+    },
+    {
+      "file": "right_arm_metal.msh",
+      "link": "right_arm",
+      "rgba": [
+        0.5059,
+        0.4667,
+        0.5255,
+        1.0
+      ],
+      "triangles": 776,
+      "sha256": "a5eb6e3727b8a5ff94f5bff8120f7961a65c2eddbdc461caf646a5584ff40c6e"
+    },
+    {
+      "file": "right_arm_silver.msh",
+      "link": "right_arm",
+      "rgba": [
+        0.7765,
+        0.7569,
+        0.7882,
+        1.0
+      ],
+      "triangles": 744,
+      "sha256": "b7082acca91fb515fe144ea2bfe4ecbaaf8620b6f66ac4cf1d2fe9aeaf001e1c"
+    },
+    {
+      "file": "right_wheel_brass.msh",
+      "link": "right_wheel",
+      "rgba": [
+        0.851,
+        0.5765,
+        0.3647,
+        1.0
+      ],
+      "triangles": 98,
+      "sha256": "0221bbdf320f768644d3518bcaa81fc34f885a86370bc0e7ec75e0bb8a72f4ea"
+    },
+    {
+      "file": "right_wheel_ink.msh",
+      "link": "right_wheel",
+      "rgba": [
+        0.1882,
+        0.1529,
+        0.2118,
+        1.0
+      ],
+      "triangles": 196,
+      "sha256": "f4a5d5d402c7710302e3d35854f581bac5bed53ec2d30f07369199d1113a72af"
+    },
+    {
+      "file": "right_wheel_metal.msh",
+      "link": "right_wheel",
+      "rgba": [
+        0.5059,
+        0.4667,
+        0.5255,
+        1.0
+      ],
+      "triangles": 98,
+      "sha256": "49331d29f722a758ac80af2865ebbefacd28c3dfd192e70a1a6464047c509479"
+    },
+    {
+      "file": "right_wheel_tire.msh",
+      "link": "right_wheel",
+      "rgba": [
+        0.2196,
+        0.149,
+        0.2078,
+        1.0
+      ],
+      "triangles": 272,
+      "sha256": "8bc165657c46f830d51f85916dc4db3fea112bb7b7cb4597c5633ff7b1b832b5"
+    }
+  ]
+}
