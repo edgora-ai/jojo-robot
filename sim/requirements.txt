@@ -1,0 +1,4 @@
+mujoco==3.4.0
+glfw==2.11.1
+numpy==2.3.5
+Pillow==12.1.1
