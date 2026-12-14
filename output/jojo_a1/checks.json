@@ -1,0 +1,206 @@
+{
+  "blender": "5.2.0 LTS",
+  "source_art": "4b41c78ab631b97a805de3e6dc69b29173cbb0a1825b4a2f4439a35c8f5c1804",
+  "step_sha256": "4d3d0479094be8040b3bd6d1f3126332337de9dac194503d431618f389731fa2",
+  "bounds_mm": [
+    [
+      -157.68991088867188,
+      -152.42141723632812,
+      0.0
+    ],
+    [
+      149.0889129638672,
+      155.0189666748047,
+      359.5655822753906
+    ]
+  ],
+  "size_xyz_mm": [
+    306.779,
+    307.44,
+    359.566
+  ],
+  "meshes": 358,
+  "matched_step_parts": 98,
+  "max_mesh_bbox_difference_mm": 0.05125437246093156,
+  "ground": [
+    "Drive_L",
+    "Drive_R",
+    "Follower"
+  ],
+  "tulle_triangle_contacts": {
+    "Petticoat / Organza": 0,
+    "Petticoat / Mist": 0,
+    "Organza / Mist": 0
+  },
+  "lowest_skirt_vertex_mm": 58.54296112060547,
+  "hardware_vs_trim": {
+    "components": [
+      "LCD_L",
+      "OpticSeat_L",
+      "OpticBarrel_L",
+      "OpticStop_L",
+      "LCD_R",
+      "OpticSeat_R",
+      "OpticBarrel_R",
+      "OpticStop_R",
+      "Crown_CSI",
+      "CameraSleeve",
+      "CameraCover",
+      "CableStem",
+      "Swing_L",
+      "Journal_L",
+      "Swing_R",
+      "Journal_R",
+      "Pack_2S",
+      "Power",
+      "Pi5_with_cooler",
+      "Speaker",
+      "Mic_USB",
+      "U2D2",
+      "Pico",
+      "DRV8874_L",
+      "DRV8874_R",
+      "Gearmotor_L",
+      "Gearmotor_R"
+    ],
+    "trim_meshes": 260,
+    "overlapping_bounds_tested": 233,
+    "surface_intersections": []
+  },
+  "wheels": {
+    "L": {
+      "radial_reserve_mm": 2,
+      "checked_overlapping_bounds": [
+        "Mudguard_L",
+        "Outer toe L"
+      ]
+    },
+    "R": {
+      "radial_reserve_mm": 2,
+      "checked_overlapping_bounds": [
+        "Mudguard_R",
+        "Outer toe R"
+      ]
+    }
+  },
+  "camera": {
+    "origin_mm": [
+      0.0,
+      -18.950000762939453,
+      313.5
+    ],
+    "half_fov_deg": [
+      33,
+      20
+    ],
+    "pinhole_rays": 253,
+    "depth_mm": 60,
+    "assumption": "Lens proxy front; 40 deg vertical is a test field, not calibrated optics."
+  },
+  "shoulder_samples": {
+    "L": {
+      "poses": 37,
+      "range_deg": [
+        -18,
+        18
+      ],
+      "stationary_meshes_in_region": 15,
+      "max_palm_travel_mm": 13.791,
+      "excluded_coupling": "Output_L"
+    },
+    "R": {
+      "poses": 37,
+      "range_deg": [
+        -18,
+        18
+      ],
+      "stationary_meshes_in_region": 15,
+      "max_palm_travel_mm": 13.791,
+      "excluded_coupling": "Output_R"
+    }
+  },
+  "hero_bounds_at_1024px": {
+    "Pixels_L": [
+      [
+        370.8,
+        317.0
+      ],
+      [
+        428.8,
+        384.4
+      ]
+    ],
+    "Pixels_R": [
+      [
+        520.1,
+        318.0
+      ],
+      [
+        589.0,
+        386.0
+      ]
+    ],
+    "Bill_Upper": [
+      [
+        431.3,
+        353.6
+      ],
+      [
+        510.0,
+        387.4
+      ]
+    ],
+    "Perforated acoustic grille": [
+      [
+        414.4,
+        530.3
+      ],
+      [
+        527.1,
+        603.7
+      ]
+    ],
+    "Knot": [
+      [
+        481.2,
+        162.6
+      ],
+      [
+        509.7,
+        194.5
+      ]
+    ],
+    "Waistband": [
+      [
+        324.7,
+        563.3
+      ],
+      [
+        682.3,
+        626.7
+      ]
+    ],
+    "Egg": [
+      [
+        313.8,
+        207.6
+      ],
+      [
+        693.2,
+        672.0
+      ]
+    ],
+    "Organza": [
+      [
+        179.0,
+        530.0
+      ],
+      [
+        830.7,
+        758.5
+      ]
+    ]
+  },
+  "scope": "Evaluated geometry and discrete poses only. No mass, dynamics, load, thermal or flexible-material tests.",
+  "blend_sha256": "97e03167ab50c7d686a31192e42e7ffb7beb2b9da1652a509a8e6833423a3395"
+}
