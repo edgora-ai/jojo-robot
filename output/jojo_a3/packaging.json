@@ -1,0 +1,1727 @@
+{
+  "ground": [
+    "Drive_L",
+    "Drive_R",
+    "Follower"
+  ],
+  "swept_cylinders": {
+    "L": {
+      "nearest": "Mudguard_L",
+      "sweep_mm": 2.5
+    },
+    "R": {
+      "nearest": "Mudguard_R",
+      "sweep_mm": 2.5
+    }
+  },
+  "shell_clearance_mm": {
+    "LCD_L": 1.2,
+    "LCD_R": 1.2,
+    "Crown_CSI": 1.915,
+    "PitchServo_L": 0.191,
+    "PitchServo_R": 0.191,
+    "Pack_2S": 4.173,
+    "Power": 23.435,
+    "Pi5_with_cooler": 15.388,
+    "Speaker": 6.164,
+    "Mic_USB": 20.804,
+    "U2D2": 42.043,
+    "Pico": 34.286,
+    "DRV8874_L": 31.123,
+    "DRV8874_R": 31.123
+  },
+  "total_pairs": 4851,
+  "boolean_pairs": 111,
+  "intersections_over_001mm3": [],
+  "max_centroid_drift_mm": 0.0013746753347546464,
+  "cadquery": "2.8.0",
+  "step_sha256": "b347862c3173f6b0100d99c7edd5e89c0e5f9359b4ae41b5887e675ca804346c",
+  "valid_STEP_solids": 99,
+  "max_volume_drift_mm3": 0.0019099369819741696,
+  "scope": "Layout and part envelopes only. Cosmetic surfaces, cabling, fixation and loads not qualified.",
+  "parts": {
+    "LCD_L": {
+      "group": "Face",
+      "role": "budget",
+      "volume_mm3": 13609.379375350985,
+      "bounds_mm": [
+        [
+          -52.382979666696116,
+          -78.3703466226992,
+          214.66169611519632
+        ],
+        [
+          -12.91000663035388,
+          -46.9281066824708,
+          254.4010332443437
+        ]
+      ]
+    },
+    "OpticSeat_L": {
+      "group": "Face",
+      "role": "structure",
+      "volume_mm3": 431.7918040429321,
+      "bounds_mm": [
+        [
+          -53.62501025626156,
+          -79.70444703392512,
+          218.28068715106366
+        ],
+        [
+          -17.246260111338437,
+          -56.2988370007949,
+          255.60794584199635
+        ]
+      ]
+    },
+    "OpticBarrel_L": {
+      "group": "Face",
+      "role": "structure",
+      "volume_mm3": 960.5733697616197,
+      "bounds_mm": [
+        [
+          -53.19591148160156,
+          -78.88099851626512,
+          213.45478351754366
+        ],
+        [
+          -11.667976040788435,
+          -45.59400627124489,
+          255.23672248557637
+        ]
+      ]
+    },
+    "OpticStop_L": {
+      "group": "Face",
+      "role": "structure",
+      "volume_mm3": 1254.6735660274285,
+      "bounds_mm": [
+        [
+          -49.06283952643902,
+          -69.08399337527673,
+          211.41227872071215
+        ],
+        [
+          -9.579115763410972,
+          -43.451007906203266,
+          251.89648861424786
+        ]
+      ]
+    },
+    "Latch_L_148": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 1174.1702542791857,
+      "bounds_mm": [
+        [
+          -53.5,
+          30.0,
+          143.5
+        ],
+        [
+          -44.5,
+          50.0,
+          152.5
+        ]
+      ]
+    },
+    "Screw_L_148": {
+      "group": "Hatch",
+      "role": "structure",
+      "volume_mm3": 34.48212096580153,
+      "bounds_mm": [
+        [
+          -51.8,
+          62.5,
+          145.2
+        ],
+        [
+          -46.2,
+          63.9,
+          150.8
+        ]
+      ]
+    },
+    "Latch_L_206": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 1174.1702542791857,
+      "bounds_mm": [
+        [
+          -53.5,
+          30.0,
+          201.5
+        ],
+        [
+          -44.5,
+          50.0,
+          210.5
+        ]
+      ]
+    },
+    "Screw_L_206": {
+      "group": "Hatch",
+      "role": "structure",
+      "volume_mm3": 34.48212096580153,
+      "bounds_mm": [
+        [
+          -51.8,
+          62.5,
+          203.2
+        ],
+        [
+          -46.2,
+          63.9,
+          208.8
+        ]
+      ]
+    },
+    "LCD_R": {
+      "group": "Face",
+      "role": "budget",
+      "volume_mm3": 13609.379375350984,
+      "bounds_mm": [
+        [
+          12.910006630355884,
+          -78.3703466226992,
+          214.66169611519632
+        ],
+        [
+          52.382979666699114,
+          -46.9281066824708,
+          254.4010332443437
+        ]
+      ]
+    },
+    "OpticSeat_R": {
+      "group": "Face",
+      "role": "structure",
+      "volume_mm3": 431.7918040429382,
+      "bounds_mm": [
+        [
+          17.246260111341435,
+          -79.70444703392512,
+          218.28068715106366
+        ],
+        [
+          53.62501025626156,
+          -56.2988370007949,
+          255.60794584199635
+        ]
+      ]
+    },
+    "OpticBarrel_R": {
+      "group": "Face",
+      "role": "structure",
+      "volume_mm3": 960.5733697616124,
+      "bounds_mm": [
+        [
+          11.667976040793437,
+          -78.88099851626512,
+          213.45478351754366
+        ],
+        [
+          53.19591148160456,
+          -45.59400627124489,
+          255.23672248557637
+        ]
+      ]
+    },
+    "OpticStop_R": {
+      "group": "Face",
+      "role": "structure",
+      "volume_mm3": 1254.673566027424,
+      "bounds_mm": [
+        [
+          9.579115763418969,
+          -69.08399337527673,
+          211.41227872071215
+        ],
+        [
+          49.06283952644403,
+          -43.451007906203266,
+          251.89648861424786
+        ]
+      ]
+    },
+    "Latch_R_148": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 1174.1702542791857,
+      "bounds_mm": [
+        [
+          44.5,
+          30.0,
+          143.5
+        ],
+        [
+          53.5,
+          50.0,
+          152.5
+        ]
+      ]
+    },
+    "Screw_R_148": {
+      "group": "Hatch",
+      "role": "structure",
+      "volume_mm3": 34.48212096580153,
+      "bounds_mm": [
+        [
+          46.2,
+          62.5,
+          145.2
+        ],
+        [
+          51.8,
+          63.9,
+          150.8
+        ]
+      ]
+    },
+    "Latch_R_206": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 1174.1702542791857,
+      "bounds_mm": [
+        [
+          44.5,
+          30.0,
+          201.5
+        ],
+        [
+          53.5,
+          50.0,
+          210.5
+        ]
+      ]
+    },
+    "Screw_R_206": {
+      "group": "Hatch",
+      "role": "structure",
+      "volume_mm3": 34.48212096580153,
+      "bounds_mm": [
+        [
+          46.2,
+          62.5,
+          203.2
+        ],
+        [
+          51.8,
+          63.9,
+          208.8
+        ]
+      ]
+    },
+    "Egg": {
+      "group": "Shell",
+      "role": "structure",
+      "volume_mm3": 198999.5262163172,
+      "bounds_mm": [
+        [
+          -88.0000001,
+          -88.0000001,
+          91.99999989999701
+        ],
+        [
+          88.0000001,
+          35.80000010000179,
+          300.0000001
+        ]
+      ]
+    },
+    "Hatch": {
+      "group": "Hatch",
+      "role": "structure",
+      "volume_mm3": 100361.24626722847,
+      "bounds_mm": [
+        [
+          -80.20947584942607,
+          36.19999989999979,
+          91.99999989999702
+        ],
+        [
+          80.20947584943505,
+          88.0000001,
+          289.11097188607124
+        ]
+      ]
+    },
+    "Crown_CSI": {
+      "group": "Face",
+      "role": "proxy",
+      "volume_mm3": 6900.0,
+      "bounds_mm": [
+        [
+          -12.5,
+          -17.75,
+          301.5
+        ],
+        [
+          12.5,
+          -6.25,
+          325.5
+        ]
+      ]
+    },
+    "CameraSleeve": {
+      "group": "Bow",
+      "role": "structure",
+      "volume_mm3": 2374.5903312467003,
+      "bounds_mm": [
+        [
+          -13.95,
+          -19.25,
+          300.0
+        ],
+        [
+          13.95,
+          -4.75,
+          327.0
+        ]
+      ]
+    },
+    "CameraCover": {
+      "group": "Bow",
+      "role": "structure",
+      "volume_mm3": 974.8262817986631,
+      "bounds_mm": [
+        [
+          -13.95,
+          -4.75,
+          300.0
+        ],
+        [
+          13.95,
+          -3.45,
+          327.0
+        ]
+      ]
+    },
+    "CableStem": {
+      "group": "Bow",
+      "role": "structure",
+      "volume_mm3": 177.18582566246425,
+      "bounds_mm": [
+        [
+          -5.2,
+          -15.2,
+          294.0
+        ],
+        [
+          5.2,
+          -4.8,
+          300.0
+        ]
+      ]
+    },
+    "Knot": {
+      "group": "Bow",
+      "role": "structure",
+      "volume_mm3": 345.2950871112288,
+      "bounds_mm": [
+        [
+          -6.35,
+          -22.35,
+          306.25
+        ],
+        [
+          6.35,
+          -19.25,
+          320.75
+        ]
+      ]
+    },
+    "Spine_L": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 5194.5895384377845,
+      "bounds_mm": [
+        [
+          -52.0,
+          24.0,
+          95.0
+        ],
+        [
+          -46.0,
+          30.0,
+          241.0
+        ]
+      ]
+    },
+    "PitchServo_L": {
+      "group": "Electrics",
+      "role": "proxy",
+      "volume_mm3": 17680.0,
+      "bounds_mm": [
+        [
+          -77.5,
+          -32.0,
+          161.0
+        ],
+        [
+          -51.5,
+          -12.0,
+          195.0
+        ]
+      ]
+    },
+    "Output_L": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 804.2477193189873,
+      "bounds_mm": [
+        [
+          -94.0,
+          -26.0,
+          181.0
+        ],
+        [
+          -78.0,
+          -18.0,
+          189.0
+        ]
+      ]
+    },
+    "Journal_L": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 893.233331231918,
+      "bounds_mm": [
+        [
+          -89.5,
+          -28.85,
+          178.15
+        ],
+        [
+          -79.5,
+          -15.15,
+          191.85
+        ]
+      ]
+    },
+    "ShoulderPlate_L": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 1519.9999999999998,
+      "bounds_mm": [
+        [
+          -51.0,
+          -32.0,
+          156.0
+        ],
+        [
+          -49.0,
+          -12.0,
+          194.0
+        ]
+      ]
+    },
+    "ShoulderFoot_L": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 576.0,
+      "bounds_mm": [
+        [
+          -59.0,
+          -31.0,
+          157.0
+        ],
+        [
+          -51.0,
+          -13.0,
+          161.0
+        ]
+      ]
+    },
+    "Spine_R": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 5194.5895384377845,
+      "bounds_mm": [
+        [
+          46.0,
+          24.0,
+          95.0
+        ],
+        [
+          52.0,
+          30.0,
+          241.0
+        ]
+      ]
+    },
+    "PitchServo_R": {
+      "group": "Electrics",
+      "role": "proxy",
+      "volume_mm3": 17680.0,
+      "bounds_mm": [
+        [
+          51.5,
+          -32.0,
+          161.0
+        ],
+        [
+          77.5,
+          -12.0,
+          195.0
+        ]
+      ]
+    },
+    "Output_R": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 804.2477193189873,
+      "bounds_mm": [
+        [
+          78.0,
+          -26.0,
+          181.0
+        ],
+        [
+          94.0,
+          -18.0,
+          189.0
+        ]
+      ]
+    },
+    "Journal_R": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 893.233331231918,
+      "bounds_mm": [
+        [
+          79.5,
+          -28.85,
+          178.15
+        ],
+        [
+          89.5,
+          -15.15,
+          191.85
+        ]
+      ]
+    },
+    "ShoulderPlate_R": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 1519.9999999999998,
+      "bounds_mm": [
+        [
+          49.0,
+          -32.0,
+          156.0
+        ],
+        [
+          51.0,
+          -12.0,
+          194.0
+        ]
+      ]
+    },
+    "ShoulderFoot_R": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 576.0,
+      "bounds_mm": [
+        [
+          51.0,
+          -31.0,
+          157.0
+        ],
+        [
+          59.0,
+          -13.0,
+          161.0
+        ]
+      ]
+    },
+    "SpeakerCradle": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 10294.765497529625,
+      "bounds_mm": [
+        [
+          -22.5,
+          -67.0,
+          120.0
+        ],
+        [
+          22.5,
+          -33.0,
+          164.0
+        ]
+      ]
+    },
+    "LoadPlate": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 31654.62474571768,
+      "bounds_mm": [
+        [
+          -59.6,
+          -59.6,
+          92.0
+        ],
+        [
+          59.6,
+          59.6,
+          95.0
+        ]
+      ]
+    },
+    "ShellSill": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 7093.464884393468,
+      "bounds_mm": [
+        [
+          -63.6,
+          -63.6,
+          90.0
+        ],
+        [
+          63.6,
+          63.6,
+          92.0
+        ]
+      ]
+    },
+    "Clip_131_-1": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 144.0,
+      "bounds_mm": [
+        [
+          -52.0,
+          16.0,
+          127.0
+        ],
+        [
+          -46.0,
+          24.0,
+          130.0
+        ]
+      ]
+    },
+    "Clip_131_+1": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 144.0,
+      "bounds_mm": [
+        [
+          46.0,
+          16.0,
+          127.0
+        ],
+        [
+          52.0,
+          24.0,
+          130.0
+        ]
+      ]
+    },
+    "PowerShelf": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 13984.002549093642,
+      "bounds_mm": [
+        [
+          -54.0,
+          -33.0,
+          130.0
+        ],
+        [
+          54.0,
+          33.0,
+          132.0
+        ]
+      ]
+    },
+    "Clip_155_-1": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 144.0,
+      "bounds_mm": [
+        [
+          -52.0,
+          16.0,
+          151.0
+        ],
+        [
+          -46.0,
+          24.0,
+          154.0
+        ]
+      ]
+    },
+    "Clip_155_+1": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 144.0,
+      "bounds_mm": [
+        [
+          46.0,
+          16.0,
+          151.0
+        ],
+        [
+          52.0,
+          24.0,
+          154.0
+        ]
+      ]
+    },
+    "ComputeShelf": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 13984.002549093642,
+      "bounds_mm": [
+        [
+          -54.0,
+          -33.0,
+          154.0
+        ],
+        [
+          54.0,
+          33.0,
+          156.0
+        ]
+      ]
+    },
+    "Clip_197_-1": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 144.0,
+      "bounds_mm": [
+        [
+          -52.0,
+          16.0,
+          193.0
+        ],
+        [
+          -46.0,
+          24.0,
+          196.0
+        ]
+      ]
+    },
+    "Clip_197_+1": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 144.0,
+      "bounds_mm": [
+        [
+          46.0,
+          16.0,
+          193.0
+        ],
+        [
+          52.0,
+          24.0,
+          196.0
+        ]
+      ]
+    },
+    "AudioShelf": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 13984.002549093642,
+      "bounds_mm": [
+        [
+          -54.0,
+          -33.0,
+          196.0
+        ],
+        [
+          54.0,
+          33.0,
+          198.0
+        ]
+      ]
+    },
+    "Clip_216_-1": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 144.0,
+      "bounds_mm": [
+        [
+          -52.0,
+          16.0,
+          212.0
+        ],
+        [
+          -46.0,
+          24.0,
+          215.0
+        ]
+      ]
+    },
+    "Clip_216_+1": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 144.0,
+      "bounds_mm": [
+        [
+          46.0,
+          16.0,
+          212.0
+        ],
+        [
+          52.0,
+          24.0,
+          215.0
+        ]
+      ]
+    },
+    "BusShelf": {
+      "group": "Frame",
+      "role": "structure",
+      "volume_mm3": 13984.002549093642,
+      "bounds_mm": [
+        [
+          -54.0,
+          -33.0,
+          215.0
+        ],
+        [
+          54.0,
+          33.0,
+          217.0
+        ]
+      ]
+    },
+    "Pack_2S": {
+      "group": "Electrics",
+      "role": "budget",
+      "volume_mm3": 134999.99999999997,
+      "bounds_mm": [
+        [
+          -45.0,
+          -15.0,
+          95.0
+        ],
+        [
+          45.0,
+          35.0,
+          125.0
+        ]
+      ]
+    },
+    "Power": {
+      "group": "Electrics",
+      "role": "budget",
+      "volume_mm3": 75600.0,
+      "bounds_mm": [
+        [
+          -50.0,
+          -21.0,
+          132.0
+        ],
+        [
+          50.0,
+          21.0,
+          150.0
+        ]
+      ]
+    },
+    "Pi5_with_cooler": {
+      "group": "Electrics",
+      "role": "budget",
+      "volume_mm3": 133280.00000000003,
+      "bounds_mm": [
+        [
+          -42.5,
+          -20.0,
+          156.0
+        ],
+        [
+          42.5,
+          36.0,
+          184.0
+        ]
+      ]
+    },
+    "Speaker": {
+      "group": "Electrics",
+      "role": "budget",
+      "volume_mm3": 28800.0,
+      "bounds_mm": [
+        [
+          -20.0,
+          -66.0,
+          122.0
+        ],
+        [
+          20.0,
+          -48.0,
+          162.0
+        ]
+      ]
+    },
+    "Mic_USB": {
+      "group": "Electrics",
+      "role": "budget",
+      "volume_mm3": 24079.999999999996,
+      "bounds_mm": [
+        [
+          -43.0,
+          -5.5,
+          198.0
+        ],
+        [
+          43.0,
+          29.5,
+          206.0
+        ]
+      ]
+    },
+    "U2D2": {
+      "group": "Electrics",
+      "role": "proxy",
+      "volume_mm3": 12873.599999999979,
+      "bounds_mm": [
+        [
+          -24.0,
+          -29.0,
+          198.0
+        ],
+        [
+          24.0,
+          -11.0,
+          212.9
+        ]
+      ]
+    },
+    "Pico": {
+      "group": "Electrics",
+      "role": "budget",
+      "volume_mm3": 8568.0,
+      "bounds_mm": [
+        [
+          -25.5,
+          2.5,
+          217.0
+        ],
+        [
+          25.5,
+          23.5,
+          225.0
+        ]
+      ]
+    },
+    "DRV8874_L": {
+      "group": "Electrics",
+      "role": "budget",
+      "volume_mm3": 2167.7376,
+      "bounds_mm": [
+        [
+          -38.62,
+          -22.89,
+          217.0
+        ],
+        [
+          -23.38,
+          -5.109999999999999,
+          225.0
+        ]
+      ]
+    },
+    "DRV8874_R": {
+      "group": "Electrics",
+      "role": "budget",
+      "volume_mm3": 2167.7376,
+      "bounds_mm": [
+        [
+          23.38,
+          -22.89,
+          217.0
+        ],
+        [
+          38.62,
+          -5.109999999999999,
+          225.0
+        ]
+      ]
+    },
+    "Drive_L": {
+      "group": "Skates",
+      "role": "proxy",
+      "volume_mm3": 17607.841425207393,
+      "bounds_mm": [
+        [
+          -62.5,
+          -61.0,
+          0.0
+        ],
+        [
+          -53.5,
+          -11.0,
+          50.0
+        ]
+      ]
+    },
+    "Gearmotor_L": {
+      "group": "Skates",
+      "role": "proxy",
+      "volume_mm3": 3840.0,
+      "bounds_mm": [
+        [
+          -50.5,
+          -41.0,
+          19.0
+        ],
+        [
+          -18.5,
+          -31.0,
+          31.0
+        ]
+      ]
+    },
+    "Axle_L": {
+      "group": "Skates",
+      "role": "proxy",
+      "volume_mm3": 70.68583470577033,
+      "bounds_mm": [
+        [
+          -60.6,
+          -37.5,
+          23.5
+        ],
+        [
+          -50.6,
+          -34.5,
+          26.5
+        ]
+      ]
+    },
+    "Ankle_L": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 6446.5481251662595,
+      "bounds_mm": [
+        [
+          -45.0,
+          -26.0,
+          56.0
+        ],
+        [
+          -23.0,
+          -4.0,
+          92.0
+        ]
+      ]
+    },
+    "Deck_L": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 9713.71570072854,
+      "bounds_mm": [
+        [
+          -49.5,
+          -84.0,
+          52.5
+        ],
+        [
+          -18.5,
+          13.0,
+          56.0
+        ]
+      ]
+    },
+    "Saddle_L": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 11475.0,
+      "bounds_mm": [
+        [
+          -49.5,
+          -43.5,
+          19.0
+        ],
+        [
+          -19.5,
+          -28.5,
+          52.5
+        ]
+      ]
+    },
+    "Strap_L": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 1122.8539816339714,
+      "bounds_mm": [
+        [
+          -49.5,
+          -43.5,
+          16.5
+        ],
+        [
+          -19.5,
+          -28.5,
+          19.0
+        ]
+      ]
+    },
+    "Mudguard_L": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 2155.3935749963,
+      "bounds_mm": [
+        [
+          -65.25,
+          -65.5,
+          23.999999999999908
+        ],
+        [
+          -50.75,
+          -11.999999999999783,
+          54.5
+        ]
+      ]
+    },
+    "FrontGuard_L": {
+      "group": "Skates",
+      "role": "proxy",
+      "volume_mm3": 3619.7915538027537,
+      "bounds_mm": [
+        [
+          -34.525,
+          -87.525,
+          3.4000000000000004
+        ],
+        [
+          -15.475,
+          -68.475,
+          22.450000000000003
+        ]
+      ]
+    },
+    "FrontSocket_L": {
+      "group": "Skates",
+      "role": "budget",
+      "volume_mm3": 3516.6994872893456,
+      "bounds_mm": [
+        [
+          -37.5,
+          -90.5,
+          13.399999999999746
+        ],
+        [
+          -12.5,
+          -65.5,
+          24.23
+        ]
+      ]
+    },
+    "FrontStay_L": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 2930.823202460453,
+      "bounds_mm": [
+        [
+          -32.0,
+          -85.0,
+          24.23
+        ],
+        [
+          -18.0,
+          -71.0,
+          52.5
+        ]
+      ]
+    },
+    "HeelIn_L": {
+      "group": "Skates",
+      "role": "visual_only",
+      "volume_mm3": 2364.6532284121354,
+      "bounds_mm": [
+        [
+          -28.5,
+          -4.5,
+          8.0
+        ],
+        [
+          -21.5,
+          16.5,
+          29.0
+        ]
+      ]
+    },
+    "HeelInStub_L": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 84.8230016469244,
+      "bounds_mm": [
+        [
+          -33.5,
+          4.5,
+          17.0
+        ],
+        [
+          -21.5,
+          7.5,
+          20.0
+        ]
+      ]
+    },
+    "HeelInFork_L": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 1339.7256661176918,
+      "bounds_mm": [
+        [
+          -33.5,
+          1.5,
+          14.5
+        ],
+        [
+          -29.5,
+          10.5,
+          52.5
+        ]
+      ]
+    },
+    "HeelOut_L": {
+      "group": "Skates",
+      "role": "visual_only",
+      "volume_mm3": 2364.6532284121354,
+      "bounds_mm": [
+        [
+          -56.5,
+          -4.5,
+          8.0
+        ],
+        [
+          -49.5,
+          16.5,
+          29.0
+        ]
+      ]
+    },
+    "HeelOutStub_L": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 84.8230016469244,
+      "bounds_mm": [
+        [
+          -56.5,
+          4.5,
+          17.0
+        ],
+        [
+          -44.5,
+          7.5,
+          20.0
+        ]
+      ]
+    },
+    "HeelOutFork_L": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 1339.7256661176918,
+      "bounds_mm": [
+        [
+          -48.5,
+          1.5,
+          14.5
+        ],
+        [
+          -44.5,
+          10.5,
+          52.5
+        ]
+      ]
+    },
+    "Drive_R": {
+      "group": "Skates",
+      "role": "proxy",
+      "volume_mm3": 17607.841425207393,
+      "bounds_mm": [
+        [
+          53.5,
+          -61.0,
+          0.0
+        ],
+        [
+          62.5,
+          -11.0,
+          50.0
+        ]
+      ]
+    },
+    "Gearmotor_R": {
+      "group": "Skates",
+      "role": "proxy",
+      "volume_mm3": 3840.0,
+      "bounds_mm": [
+        [
+          18.5,
+          -41.0,
+          19.0
+        ],
+        [
+          50.5,
+          -31.0,
+          31.0
+        ]
+      ]
+    },
+    "Axle_R": {
+      "group": "Skates",
+      "role": "proxy",
+      "volume_mm3": 70.68583470577033,
+      "bounds_mm": [
+        [
+          50.6,
+          -37.5,
+          23.5
+        ],
+        [
+          60.6,
+          -34.5,
+          26.5
+        ]
+      ]
+    },
+    "Ankle_R": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 6446.548125166257,
+      "bounds_mm": [
+        [
+          23.0,
+          -26.0,
+          56.0
+        ],
+        [
+          45.0,
+          -4.0,
+          92.0
+        ]
+      ]
+    },
+    "Deck_R": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 9713.71570072854,
+      "bounds_mm": [
+        [
+          18.5,
+          -84.0,
+          52.5
+        ],
+        [
+          49.5,
+          13.0,
+          56.0
+        ]
+      ]
+    },
+    "Saddle_R": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 11475.0,
+      "bounds_mm": [
+        [
+          19.5,
+          -43.5,
+          19.0
+        ],
+        [
+          49.5,
+          -28.5,
+          52.5
+        ]
+      ]
+    },
+    "Strap_R": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 1122.8539816339714,
+      "bounds_mm": [
+        [
+          19.5,
+          -43.5,
+          16.5
+        ],
+        [
+          49.5,
+          -28.5,
+          19.0
+        ]
+      ]
+    },
+    "Mudguard_R": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 2155.3935749963,
+      "bounds_mm": [
+        [
+          50.75,
+          -65.5,
+          23.999999999999908
+        ],
+        [
+          65.25,
+          -11.999999999999783,
+          54.5
+        ]
+      ]
+    },
+    "FrontGuard_R": {
+      "group": "Skates",
+      "role": "proxy",
+      "volume_mm3": 3619.7915538027537,
+      "bounds_mm": [
+        [
+          15.475,
+          -87.525,
+          3.4000000000000004
+        ],
+        [
+          34.525,
+          -68.475,
+          22.450000000000003
+        ]
+      ]
+    },
+    "FrontSocket_R": {
+      "group": "Skates",
+      "role": "budget",
+      "volume_mm3": 3516.6994872893456,
+      "bounds_mm": [
+        [
+          12.5,
+          -90.5,
+          13.39999999999999
+        ],
+        [
+          37.5,
+          -65.5,
+          24.23
+        ]
+      ]
+    },
+    "FrontStay_R": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 2930.8232024604536,
+      "bounds_mm": [
+        [
+          18.0,
+          -85.0,
+          24.23
+        ],
+        [
+          32.0,
+          -71.0,
+          52.5
+        ]
+      ]
+    },
+    "HeelIn_R": {
+      "group": "Skates",
+      "role": "visual_only",
+      "volume_mm3": 2364.6532284121354,
+      "bounds_mm": [
+        [
+          21.5,
+          -4.5,
+          8.0
+        ],
+        [
+          28.5,
+          16.5,
+          29.0
+        ]
+      ]
+    },
+    "HeelInStub_R": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 84.8230016469244,
+      "bounds_mm": [
+        [
+          21.5,
+          4.5,
+          17.0
+        ],
+        [
+          33.5,
+          7.5,
+          20.0
+        ]
+      ]
+    },
+    "HeelInFork_R": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 1339.7256661176918,
+      "bounds_mm": [
+        [
+          29.5,
+          1.5,
+          14.5
+        ],
+        [
+          33.5,
+          10.5,
+          52.5
+        ]
+      ]
+    },
+    "HeelOut_R": {
+      "group": "Skates",
+      "role": "visual_only",
+      "volume_mm3": 2364.6532284121354,
+      "bounds_mm": [
+        [
+          49.5,
+          -4.5,
+          8.0
+        ],
+        [
+          56.5,
+          16.5,
+          29.0
+        ]
+      ]
+    },
+    "HeelOutStub_R": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 84.8230016469244,
+      "bounds_mm": [
+        [
+          44.5,
+          4.5,
+          17.0
+        ],
+        [
+          56.5,
+          7.5,
+          20.0
+        ]
+      ]
+    },
+    "HeelOutFork_R": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 1339.7256661176918,
+      "bounds_mm": [
+        [
+          44.5,
+          1.5,
+          14.5
+        ],
+        [
+          48.5,
+          10.5,
+          52.5
+        ]
+      ]
+    },
+    "Follower": {
+      "group": "Skates",
+      "role": "proxy",
+      "volume_mm3": 8580.246646050959,
+      "bounds_mm": [
+        [
+          -12.7,
+          51.3,
+          0.0
+        ],
+        [
+          12.7,
+          76.7,
+          25.4
+        ]
+      ]
+    },
+    "Socket": {
+      "group": "Skates",
+      "role": "budget",
+      "volume_mm3": 7885.973519163543,
+      "bounds_mm": [
+        [
+          -16.5,
+          47.5,
+          12.7
+        ],
+        [
+          16.5,
+          80.5,
+          27.3
+        ]
+      ]
+    },
+    "TailStay": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 3463.2917413173873,
+      "bounds_mm": [
+        [
+          -8.5,
+          55.5,
+          27.3
+        ],
+        [
+          8.5,
+          72.5,
+          48.5
+        ]
+      ]
+    },
+    "TailBridge": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 12296.989025240679,
+      "bounds_mm": [
+        [
+          -42.5,
+          -4.0,
+          48.5
+        ],
+        [
+          42.5,
+          73.0,
+          52.5
+        ]
+      ]
+    },
+    "TailBallast": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 26150.977856365556,
+      "bounds_mm": [
+        [
+          -27.25,
+          26.0,
+          30.0
+        ],
+        [
+          27.25,
+          52.0,
+          48.5
+        ]
+      ]
+    },
+    "Belly": {
+      "group": "Skates",
+      "role": "structure",
+      "volume_mm3": 17510.322000536806,
+      "bounds_mm": [
+        [
+          -63.6000001,
+          -63.6000001,
+          71.9999999
+        ],
+        [
+          63.6000001,
+          63.6000001,
+          90.0000001
+        ]
+      ]
+    }
+  }
+}

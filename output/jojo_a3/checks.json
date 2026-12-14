@@ -1,0 +1,148 @@
+{
+  "blender": "5.2.0 LTS",
+  "source_art": "4b41c78ab631b97a805de3e6dc69b29173cbb0a1825b4a2f4439a35c8f5c1804",
+  "step_sha256": "b347862c3173f6b0100d99c7edd5e89c0e5f9359b4ae41b5887e675ca804346c",
+  "bounds_mm": [
+    [
+      -157.68991088867188,
+      -152.42141723632812,
+      0.0
+    ],
+    [
+      152.38137817382812,
+      155.0189666748047,
+      359.5655822753906
+    ]
+  ],
+  "size_xyz_mm": [
+    310.071,
+    307.44,
+    359.566
+  ],
+  "meshes": 357,
+  "matched_step_parts": 99,
+  "max_mesh_bbox_difference_mm": 0.05187235341796281,
+  "ground": [
+    "Drive_L",
+    "Drive_R",
+    "Follower"
+  ],
+  "tulle_triangle_contacts": {
+    "Petticoat / Organza": 0,
+    "Petticoat / Mist": 0,
+    "Organza / Mist": 0
+  },
+  "lowest_skirt_vertex_mm": 58.54296112060547,
+  "hardware_vs_trim": {
+    "components": [
+      "LCD_L",
+      "OpticSeat_L",
+      "OpticBarrel_L",
+      "OpticStop_L",
+      "LCD_R",
+      "OpticSeat_R",
+      "OpticBarrel_R",
+      "OpticStop_R",
+      "Crown_CSI",
+      "CameraSleeve",
+      "CameraCover",
+      "CableStem",
+      "PitchServo_L",
+      "Journal_L",
+      "PitchServo_R",
+      "Journal_R",
+      "Pack_2S",
+      "Power",
+      "Pi5_with_cooler",
+      "Speaker",
+      "Mic_USB",
+      "U2D2",
+      "Pico",
+      "DRV8874_L",
+      "DRV8874_R",
+      "Gearmotor_L",
+      "FrontGuard_L",
+      "Gearmotor_R",
+      "FrontGuard_R"
+    ],
+    "trim_meshes": 258,
+    "overlapping_bounds_tested": 229,
+    "surface_intersections": []
+  },
+  "wheels": {
+    "L": {
+      "radial_reserve_mm": 2,
+      "checked_overlapping_bounds": [
+        "Mudguard_L",
+        "Outer toe L"
+      ]
+    },
+    "R": {
+      "radial_reserve_mm": 2,
+      "checked_overlapping_bounds": [
+        "Mudguard_R",
+        "Outer toe R"
+      ]
+    }
+  },
+  "camera": {
+    "origin_mm": [
+      0.0,
+      -18.950000762939453,
+      313.5
+    ],
+    "half_fov_deg": [
+      33,
+      20
+    ],
+    "pinhole_rays": 253,
+    "depth_mm": 60,
+    "assumption": "Lens proxy front; 40 deg vertical is a test field, not calibrated optics."
+  },
+  "arm_3dof_samples": {
+    "L": {
+      "pitch_range_deg": [
+        -35,
+        55
+      ],
+      "yaw_range_deg": [
+        -20,
+        55
+      ],
+      "grip_range_deg": [
+        -14,
+        32
+      ],
+      "max_pitch_travel_mm": 72.81,
+      "max_yaw_travel_mm": 68.88,
+      "pad_center_distance_mm": {
+        "closed": 11.47,
+        "neutral": 18.2,
+        "open": 33.25
+      }
+    },
+    "R": {
+      "pitch_range_deg": [
+        -35,
+        55
+      ],
+      "yaw_range_deg": [
+        -20,
+        55
+      ],
+      "grip_range_deg": [
+        -14,
+        32
+      ],
+      "max_pitch_travel_mm": 72.81,
+      "max_yaw_travel_mm": 68.88,
+      "pad_center_distance_mm": {
+        "closed": 11.47,
+        "neutral": 18.2,
+        "open": 33.25
+      }
+    }
+  },
+  "scope": "Evaluated geometry and discrete poses only. Dynamics tested separately in sim/a3.",
+  "blend_sha256": "fe05897d253a14ca56dfc66c5e7261d957eec76ea96fff73235e561cf1482fb0"
+}

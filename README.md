@@ -12,6 +12,21 @@
 
 ## 🎨 灵感与原画设计
 
+### 最新工程建模与 MuJoCo 物理仿真（A1 → A2 → A3，2026-12-14）
+
+项目已形成三代并存、可独立复现的 CAD + Blender 外观 + MuJoCo 动力学仿真体系（A1 / A2 / A3 联合单测 32/32 通过；仿真当前采用估值参数与真值状态反馈，尚未放行实机）：
+
+- **JoJo A3（当前主推 · 3 自由度抓握双臂 + 五点防倾 Ø50 轮底盘）**
+  - 外观与机械核心（99 个 STEP 实体 0 干涉、3-DOF 全行程 0 碰撞）：[A2/原图/A3 对比展板](output/jojo_a3/design_board.png) · [五点防倾底盘布局](output/jojo_a3/layout.png) · [建模说明](output/jojo_a3/README.md) · [Blender 文件](output/jojo_a3/JoJo_A3.blend) · [STEP 核心](output/jojo_a3/JoJo_A3_core.step)
+  - MuJoCo 仿真（173 回合 / 95,553 帧独立核验；真实摩擦抓举 50–150 g、4–5 N 推力前防倾兜底、3°/7° 下坡通电驻车、2 mm 门槛全项通过 / 3 mm 翻越）：[50 g 真实抓举录像](sim/a3/results/grasp.mp4) · [房间导航演示录像](sim/a3/results/demo.mp4) · [A1→A2→A3 对比报告](sim/a3/results/REPORT.md) · [使用说明与一键启动](sim/a3/README.md)
+- **JoJo A2（稳定性升级基线 · 轴后 93 mm + 150 g 黄铜配重 + 通电保持）**：[对比展板](output/jojo_a2/design_board.png) · [建模说明](output/jojo_a2/README.md) · [A1→A2 仿真对比报告](sim/a2/results/REPORT.md) · [仿真说明](sim/a2/README.md)
+- **JoJo A1（连续蛋形工程化基线与 MuJoCo 仿真基准）**：[对比展板](output/jojo_a1/design_board.png) · [建模说明](output/jojo_a1/README.md) · [A1 基线仿真报告](sim/results/REPORT.md) · [仿真说明](sim/README.md)
+
+<div align="center">
+  <img src="output/jojo_a3/design_board.png" alt="JoJo A2 / 原图 / A3 对比展板" width="760" />
+  <p><em>最新 JoJo A3（3 自由度柔垫抓握双臂 + 五点防倾 Ø50 轮底盘）与 A2 及原始效果图对比</em></p>
+</div>
+
 项目的核心外观源自女儿亲手创作的原画：一只身穿粉色芭蕾舞裙（Tutu）、脚踩双轮滑鞋、拥有科技感银灰色机械手臂和胸前发声格栅的呆萌小黄鸭。
 
 <div align="center">
