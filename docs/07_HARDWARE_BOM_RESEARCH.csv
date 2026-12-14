@@ -1,0 +1,41 @@
+id,module,item,quantity,unit,status,verified_or_target_spec,purchase_gate,reference_unit_price_usd,source_url
+E01,计算,Raspberry Pi 5 4GB,1,块,A,USB-C 5V/5A;板体约85x56mm,先桌面验证;不代表已适配外壳,110,https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf
+E02,计算,Raspberry Pi Active Cooler for Pi 5,1,套,A,官方FAN接口;5V,需另设计机壳风道,,https://datasheets.raspberrypi.com/cooling/raspberry-pi-active-cooler-product-brief.pdf
+E03,桌面电源,官方27W USB-C电源,1,个,A,5.1V/5A PD档位,购买本地合规插头版本,,https://datasheets.raspberrypi.com/power-supply/27w-usb-c-power-supply-product-brief.pdf
+E04,存储,microSD 64GB A2候选,1,张,A,项目建议容量;具体SKU未定,正规渠道;检查是否已有读卡器,,
+E05,显示,Waveshare 5inch DSI LCD,1,块,A,800x480;最高60Hz;背面图121x76mm;孔距113x68mm,非HDMI H版;厚度和插线待实测;需重做安装区,39.99,https://www.waveshare.com/5inch-dsi-lcd.htm
+E06,视觉,Camera Module 3 Standard非NoIR,1,块,A,25x24x11.5mm;IMX708;PDAF;水平视场66度,全视场遮挡和真实支架未验证,,https://datasheets.raspberrypi.com/camera/camera-module-3-product-brief.pdf
+E07,线缆,Pi5用DSI显示排线,1,条,A,15pin到22pin;厂家示例DSI-Cable-12cm,先检查屏幕套装;最终长度待布局,,https://www.waveshare.com/wiki/5inch_DSI_LCD
+E08,线缆,Pi5到Camera Module3的CSI相机排线,1,条,A,相机端15pin到Pi5端22pin,明确相机用线序和具体料号;不能用E07混代,,https://datasheets.raspberrypi.com/camera/camera-module-3-product-brief.pdf
+E09,音频,Seeed reSpeaker Lite USB固件版,1,块,A,XU316;双麦;35x86mm;5V;文档列16kHz,USB全双工和AEC装壳前先验证,24.90,https://www.seeedstudio.com/ReSpeaker-Lite-p-5928.html
+E10,音频,整机扬声器及声腔,1,套,C,阻抗功率外径厚度未冻结,核对音频板输出后选型;桌面先借用有源音箱,,https://wiki.seeedstudio.com/reSpeaker_usb_v3/
+E11,线缆,USB-A到USB-C及USB-A到Micro-USB数据线,2,条,A,分别供音频板和Pico;必须支持数据,各一条;实际长度待定;已有不重购,,
+E12,运动控制,Raspberry Pi Pico RP2040,1,块,A,21x51mm;3.3V逻辑;编码器PWM限位控制,不允许5V输入GPIO,,https://datasheets.raspberrypi.com/pico/pico-product-brief.pdf
+E13,距离传感,Pololu VL53L1X carrier 3415,3,块暂定,B,13x18x2mm不含排针;2.6至5.5V;I2C,前2下1探索布局;各自XSHUT;不是安全级防跌落,,https://www.pololu.com/product/3415
+M01,轮驱,Pololu 5193 HPCB6V 150比1编码电机侧出线,2,只,B,150.58比1;220rpm空载;1.5A理论堵转;12CPR;10x12x32mm本体加10mm轴,编码器超出截面;持续载荷和轴侧载待验证,32.45,https://www.pololu.com/product/5193/specs
+M02,轮驱,Pololu 4035 DRV8874单路驱动板,2,块,B,4.5至37V;板级约2.1A持续;电流反馈可调限流,必须下调默认限流并做堵转超时;散热待验证,11.94,https://www.pololu.com/product/4035
+M03,轮驱,Pololu 1452 40x7mm黑色轮对,1,对,B,3mm D轴压装;硅胶轮胎,轮舱和地面间隙需重算;承载待验证,5.45,https://www.pololu.com/product/1452
+M04,轮驱线缆,编码电机配套6pin JST SH-style单端线,2,条,B,30cm候选;匹配编码器侧接口,按厂家脚位接线;最终长度和固定点待定,,https://www.pololu.com/product/5193
+M05,轮驱,Micro Metal Gearmotor配套支架,1,对,B,普通或加长版本待核,先台架;整机承重电机座另设计,,https://www.pololu.com/product/5193
+M06,第三支点,Pololu 955金属球随动轮,1,只,B,球径19.05mm;未加垫高度约20.83mm,厂商限制小机器人使用;按后支点载荷试验,,https://www.pololu.com/product/955
+L01,升降,Actuonix L12-30-210-6-R,1,只,B,6V;30mm行程;孔距82至112mm;34g;最大80N;空载6.5mm每秒;抗回推45N;占空比20%,采购前先检查包络;旧18mm目标需重算;仍需锁止,70,https://www.actuonix.com/l12-30-210-6-r
+L02,升降控制,SN74AHCT125及缓冲小板,1,套暂定,C,L12-R要求5V RC脉冲;Pico为3.3V逻辑,落实小板电路供电与去耦,,https://www.ti.com/product/SN74AHCT125
+L03,升降导向,精密金属导杆,2,根暂定,C,旧B2方向直径6mm,长度材料公差端部固定待定,,
+L04,升降导向,配套导套或滑动轴承,4,只暂定,C,与导杆及偏载匹配,材质间距配合待定;非直接打印轴承孔,,
+L05,升降保持,承载挡位和机械锁止总成,1,套,C,需包含执行回位及状态检测,失电承载策略未闭合;执行器型号未定,,
+L06,升降检测,上下位和锁止状态检测,3,路暂定,C,微动或非接触传感器待定,行程安装方向逻辑电平及断线检测未定,,
+L07,坐姿支撑,软质落地垫,3,只,C,坐姿接地承载,尺寸材质及固定待定,,
+J01,关节,头部两轴和左右臂各一轴执行器,4,只暂定,C,ST3215仅对照不是已选型;45.22x35x24.72mm;锁转2.7A,真实头臂质量连续扭矩接口未冻结;勿按宣传堵转值下单,,https://www.waveshare.com/wiki/ST3215_Servo
+J02,关节,轴承舵盘轴夹通讯板及线束,1,套待拆分,C,由最终舵机和颈部机构决定,Adapter A标9至12.6V不能默认兼容2S;总线非PCA9685,,https://www.waveshare.com/wiki/Bus_Servo_Adapter_(A)
+P01,电池,带保护成品锂电池包,1,个,C,原方案2S方向;容量尺寸放电能力未定,核对BMS温度检测重量及合规;不先买裸电芯,,
+P02,充电,电池包配套充电器,1,个,C,需匹配最终串数及化学体系,2S和3S不可通用;边充边用策略未定,,
+P03,逻辑电源,Pi屏音频供电模块,1,路,C,电流预算PD识别线损欠压及瞬态待验证,标5V5A不等同官方电源;具体板型号未定,,
+P04,动力电源,6V稳压电源,1,路,C,匹配轮驱和L12峰值电流,2S低电量需检查压差或升降压;不得直接8.4V,,
+P05,配电保护,分支保险总开关及独立运动断电,1,套待拆分,C,按电池线材插头额定值设计,运动断电后需可靠支撑;主机正常关机另处理,,
+P06,线束,锁扣接头线束夹防磨套和应力释放,1,套待拆分,C,线规针数长度待接线图,杜邦线不作为电池电机最终连接,,
+F01,紧固,M2与M2.5与M3紧固件及嵌件,1,套待统计,C,孔位试片可买少量样品,螺钉长度数量和嵌件规格按装配逐件统计,,
+F02,打印,试片与支架打印材料,1,批待估算,C,PLA仅先做尺寸验证,承载件材料层向温度和强度需另验证,,
+F03,安全与绝缘,防夹护罩绝缘片及软质接触件,1,套待拆分,C,配合轮架全行程和检修设计,非外观网格直接打印,,
+ALT01,显示备选,Waveshare 4.3inch DSI LCD,1,块备选,A,800x480 IPS;106x68mm;孔距99.30x61.80mm,仅空间不够时替代E05;不要两块都买,35.99,https://www.waveshare.com/4.3inch-dsi-lcd.htm
+ALT02,不优先显示,Waveshare 5inch HDMI LCD H,0,块,X,背面121x89.48mm含安装耳,超当前头部占位并有侧插头空间要求,,https://www.waveshare.com/wiki/5inch_HDMI_LCD_(H)
+ALT03,不优先电源,Waveshare UPS Module 3S,0,块,X,60x93mm;三节18650;5V5A;12.6V2A充电,改变原2S方案;PD和全部外围功率未确认,,https://www.waveshare.com/wiki/UPS_Module_3S

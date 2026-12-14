@@ -1,0 +1,274 @@
+"""Verify evaluated Blender geometry, not just the generator's input parameters."""
+import hashlib
+import json
+from math import cos, degrees, pi, radians, sin, tan
+from pathlib import Path
+import sys
+
+import bpy
+from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import design as d
+
+
+def check(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def geometry(obj, graph, evaluated=True):
+    ob = obj.evaluated_get(graph) if evaluated else obj
+    mesh = ob.to_mesh()
+    vertices = np.empty(len(mesh.vertices)*3, dtype=np.float32)
+    mesh.vertices.foreach_get('co', vertices)
+    points = vertices.reshape(-1, 3) @ np.array(ob.matrix_world.to_3x3()).T + np.array(ob.matrix_world.translation)
+    mesh.calc_loop_triangles()
+    indices = np.empty(len(mesh.loop_triangles)*3, dtype=np.int32)
+    mesh.loop_triangles.foreach_get('vertices', indices)
+    ob.to_mesh_clear()
+    check(np.isfinite(points).all(), 'Nonfinite: '+obj.name)
+    return points, indices.reshape(-1, 3)
+
+
+def merge(data):
+    v, f, offset = [], [], 0
+    for points, faces in data:
+        v.append(points)
+        f.append(faces+offset)
+        offset += len(points)
+    return np.concatenate(v), np.concatenate(f)
+
+
+def tree(mesh):
+    v, f = mesh
+    return BVHTree.FromPolygons(v.tolist(), f.tolist(), all_triangles=True)
+
+
+def bound(mesh):
+    p = mesh[0]
+    return np.array([p.min(axis=0), p.max(axis=0)])
+
+
+def disjoint(a, b):
+    return np.any(a[1] < b[0]) or np.any(b[1] < a[0])
+
+
+def check_motion(models, graph):
+    record = {}
+    arm_names = {s: [o.name for o in bpy.data.collections['Arm_'+s].objects] for _, s in d.SIDES}
+    for sign, side in d.SIDES:
+        ctrl = bpy.data.objects['CTRL_Swing_'+side]
+        axis = Vector(d.shoulder(sign)[0])
+        check((ctrl.matrix_world.to_3x3() @ Vector((0, 1, 0))-axis).length < 1e-5, 'Swing axis '+side)
+        moving = arm_names[side]
+        check(all(bpy.data.objects[o].parent == ctrl for o in moving), 'Unparented arm component')
+        fixed = {k: v for k, v in models.items() if k not in moving and k != 'Output_'+side}
+        candidates = {k: tree(m) for k, m in fixed.items() if bound(m)[1][2] > 138 and bound(m)[0][2] < 295
+                      and max(sign*bound(m)[:, 0]) > 68}
+        start = merge([models[k] for k in moving])
+        center = np.array(ctrl.matrix_world.translation)
+        inv = ctrl.matrix_world.inverted()
+        probe = bpy.data.objects['Palm '+side]
+        before = probe.matrix_world.translation.copy()
+        travel = []
+        for angle in range(d.SWING[0], d.SWING[1]+1):
+            ctrl.rotation_euler.y = radians(angle)
+            bpy.context.view_layer.update()
+            delta = ctrl.matrix_world @ inv
+            check(abs(degrees(delta.to_quaternion().angle)-abs(angle)) < .002, f'Rotation {side} {angle}')
+            check((probe.matrix_world.translation-delta@before).length < .002, 'Hand pivot error')
+            travel.append((probe.matrix_world.translation-before).length)
+            points = (start[0]-center) @ np.array(delta.to_3x3()).T + center
+            pos = tree((points, start[1]))
+            collisions = [k for k, bvh in candidates.items() if pos.overlap(bvh)]
+            check(not collisions, f'Swing {side} at {angle}: {collisions}')
+        ctrl.rotation_euler.y = 0
+        bpy.context.view_layer.update()
+        check((before-probe.matrix_world.translation).length < .002, 'Pose not restored')
+        check(max(travel) > 10, 'Static hand')
+        record[side] = dict(poses=len(travel), range_deg=d.SWING, stationary_meshes_in_region=len(candidates),
+                            max_palm_travel_mm=round(max(travel), 3), excluded_coupling='Output_'+side)
+    return record
+
+
+def tire(center, r, width):
+    # A circumscribed closed cylinder includes the full rotating tyre, even between facets.
+    n = 144
+    axis = np.arange(n)*2*pi/n
+    rr = r/cos(pi/n)
+    ring = np.column_stack((np.full(n, width/2), rr*np.cos(axis), rr*np.sin(axis)))
+    vertices = np.concatenate((ring, ring*[-1, 1, 1]))+np.array(center)
+    faces = []
+    for i in range(n):
+        j = (i+1)%n
+        faces.extend([(i, j, j+n), (i, j+n, i+n)])
+    for i in range(1, n-1):
+        faces.extend([(0, i, i+1), (n, n+i+1, n+i)])
+    return vertices, np.array(faces)
+
+
+def clearance(models):
+    result = {}
+    for sign, side in d.SIDES:
+        name = 'Drive_'+side
+        center = (sign*d.DRIVE_X, d.DRIVE_Y, d.DRIVE_R)
+        ctrl = bpy.data.objects['Roll_'+side]
+        check((ctrl.location-Vector(center)).length < .001, 'Wheel origin '+side)
+        check(bpy.data.objects[name].parent == ctrl, 'Drive not linked')
+        check(np.max(np.abs(np.diff(bound(models[name]), axis=0)[0]-[d.DRIVE_W, 40, 40])) < .08, 'Drive dimensions')
+        m = tire(center, d.DRIVE_R+2, d.DRIVE_W)
+        bvh = tree(m)
+        collisions = []
+        tested = []
+        for key, mesh in models.items():
+            obj = bpy.data.objects[key]
+            if obj.parent == ctrl or key == 'Axle_'+side or disjoint(bound(m), bound(mesh)):
+                continue
+            tested.append(key)
+            v = mesh[0]-center
+            inside = (abs(v[:, 0]) <= d.DRIVE_W/2) & (np.hypot(v[:, 1], v[:, 2]) < d.DRIVE_R+2)
+            if inside.any() or bvh.overlap(tree(mesh)):
+                collisions.append(key)
+        check(not collisions, f'Wheel {side} with radial reserve of 2 mm hits {collisions}')
+        check('Mudguard_'+side in tested, 'Missing fender test')
+        ctrl.rotation_euler.x = radians(55)
+        bpy.context.view_layer.update()
+        probe = bpy.data.objects[name].matrix_world
+        check((probe@Vector(center)-Vector(center)).length < .001 and abs(probe[1][2]+sin(radians(55))) < 1e-5,
+              'Drive pivot error')
+        ctrl.rotation_euler.x = 0
+        bpy.context.view_layer.update()
+        result[side] = dict(radial_reserve_mm=2, checked_overlapping_bounds=tested)
+    return result
+
+
+def fittings(models, parts):
+    hardware = [k for k, part in parts.items() if part['group'] in ('Face', 'Electrics')
+                or k.startswith(('Gearmotor_', 'Journal_', 'Camera', 'CableStem'))]
+    trim = models.keys()-parts.keys()
+    limits = {k: bound(m) for k, m in models.items()}
+    intersections = []
+    tested = 0
+    for key in hardware:
+        solid = tree(models[key])
+        for name in sorted(trim):
+            if disjoint(limits[key], limits[name]):
+                continue
+            tested += 1
+            if solid.overlap(tree(models[name])):
+                intersections.append((key, name))
+    check(not intersections, f'Exterior crosses module or seat: {intersections}')
+    return dict(components=hardware, trim_meshes=len(trim), overlapping_bounds_tested=tested,
+                surface_intersections=intersections)
+
+
+def sight(models):
+    origin = Vector((0, -18.95, d.BOW_Z))
+    aperture = tree(merge([m for k, m in models.items() if bound(m)[1][2] > 285 and not k.startswith('Lens glint')]))
+    blocked = []
+    for h in range(-33, 34, 3):
+        for v in range(-20, 21, 4):
+            direction = Vector((tan(radians(h)), -1, tan(radians(v)))).normalized()
+            hit, _, _, distance = aperture.ray_cast(origin, direction, 60.)
+            if hit is not None:
+                blocked.append((h, v, distance))
+    check(not blocked, f'Camera opening clipped in {len(blocked)} rays: {blocked[:4]}')
+    return dict(origin_mm=list(origin), half_fov_deg=[33, 20], pinhole_rays=23*11, depth_mm=60,
+                assumption='Lens proxy front; 40 deg vertical is a test field, not calibrated optics.')
+
+
+def main():
+    diagnostic = not bpy.data.filepath
+    if diagnostic:
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        import model
+        model.build(None)
+        folder = d.ROOT/'output/jojo_a2'
+    else:
+        folder = Path(bpy.data.filepath).parent
+    scene = bpy.context.scene
+    bpy.context.view_layer.update()
+    graph = bpy.context.evaluated_depsgraph_get()
+    check(abs(scene.unit_settings.scale_length-.001) < 1e-8, 'Unit mismatch')
+    check(scene.get('reference_sha256') == sha(d.ART), 'Art mismatch')
+    check(scene.camera.name == 'hero', 'Wrong default camera')
+    for name in ('front', 'back', 'side', 'quarter', 'core'):
+        check(scene.objects[name].data.type == 'ORTHO', 'Missing inspection camera '+name)
+    for _, side in d.SIDES:
+        for prefix in ('CTRL_Swing_', 'Roll_'):
+            ctrl = scene.objects[prefix+side]
+            check(ctrl.visible_get() and not ctrl.hide_select, 'Inaccessible control '+ctrl.name)
+    packaging = json.loads((folder/'packaging.json').read_text())
+    check(sha(folder/'JoJo_A2_core.step') == packaging['step_sha256'], 'STEP mismatch')
+    check(packaging['valid_STEP_solids'] == len(packaging['parts']) > 0, 'STEP count mismatch')
+    objects = {o.name: o for o in scene.objects if o.type in {'MESH', 'CURVE'} and not o.hide_render
+               and o.users_collection[0].name not in ('Stage', 'Booth')}
+    models = {k: geometry(o, graph) for k, o in objects.items()}
+    drift = {}
+    for key, info in packaging['parts'].items():
+        ob = objects[key]
+        check(ob.get('mechanical_role') == info['role'], 'Wrong role '+key)
+        drift[key] = np.max(np.abs(bound(geometry(ob, graph, False))-info['bounds_mm']))
+    print('Largest mesh deviation', sorted(drift.items(), key=lambda p: -p[1])[:4], flush=True)
+    check(max(drift.values()) < .23, 'STEP / Blender bounding boxes do not match')
+    contacts = sorted(k for k, m in models.items() if bound(m)[0][2] < .02)
+    check(contacts == packaging['ground'], f'Ground: {contacts}')
+    for sign, side in d.SIDES:
+        c, n = d.eye_frame(sign)
+        pixels = models['Pixels_'+side][0]
+        check(np.max(np.abs((pixels-c)@n+.63)) < .001, 'Non-planar pixels')
+        for name, _, _ in d.rollers(sign):
+            key = name+'_'+side
+            check(abs(bound(models[key])[0][2]-d.ROLLER_CLEAR) < .05, key+' clearance mismatch')
+        img = bpy.data.images['Eye_'+side+'_240']
+        check(img.packed_file and tuple(img.size) == (240, 240), 'Missing eye image')
+        if not diagnostic:
+            check(img.packed_file.data == (folder/f'eye_{side}.png').read_bytes(), 'Eye file mismatch '+side)
+    check(bpy.data.images['Backdrop • bokeh'].packed_file, 'Backdrop not packed')
+    bounds = np.array([bound(m) for m in models.values()])
+    low, high = bounds[:, 0, :].min(axis=0), bounds[:, 1, :].max(axis=0)
+    check(abs(low[2]) < .02 and 350 < high[2] < 365, 'Overall datums')
+    layers = ['Petticoat', 'Organza', 'Mist']
+    skirts = {k: merge([models[k], models[k+' rolled edge']]) for k in layers}
+    belt = tree(models['Waistband'])
+    sheets = {k: tree(m) for k, m in skirts.items()}
+    overlaps = {}
+    for i, a in enumerate(layers):
+        check(belt.overlap(sheets[a]), 'Skirt detached at waist: '+a)
+        for b in layers[i+1:]:
+            overlaps[a+' / '+b] = len(sheets[a].overlap(sheets[b]))
+    print('Tulle overlaps including hems (triangle pairs)', overlaps, flush=True)
+    check(not any(overlaps.values()), 'Interpenetrating skirt layers')
+    report = dict(blender=bpy.app.version_string, source_art=scene['reference_sha256'],
+                  step_sha256=packaging['step_sha256'], bounds_mm=[low.tolist(), high.tolist()],
+                  size_xyz_mm=(high-low).astype(float).round(3).tolist(), meshes=len(models), matched_step_parts=len(drift),
+                  max_mesh_bbox_difference_mm=float(max(drift.values())), ground=contacts, tulle_triangle_contacts=overlaps,
+                  lowest_skirt_vertex_mm=float(min(bound(m)[0][2] for m in skirts.values())),
+                  hardware_vs_trim=fittings(models, packaging['parts']), wheels=clearance(models),
+                  camera=sight(models), shoulder_samples=check_motion(models, graph))
+    projected = {}
+    for k in ('Pixels_L', 'Pixels_R', 'Bill_Upper', 'Perforated acoustic grille', 'Knot', 'Waistband', 'Egg', 'Organza'):
+        pts = np.array([tuple(world_to_camera_view(scene, bpy.data.objects['hero'], Vector(p)))[:2] for p in models[k][0]])
+        pts[:, 1] = 1-pts[:, 1]
+        projected[k] = (np.array([pts.min(axis=0), pts.max(axis=0)])*1024).round(1).tolist()
+    report['hero_bounds_at_1024px'] = projected
+    report['scope'] = 'Evaluated geometry and discrete poses only. No mass, dynamics, load, thermal or flexible-material tests.'
+    if not diagnostic:
+        report['blend_sha256'] = sha(Path(bpy.data.filepath))
+    print(json.dumps(report, indent=2))
+    if not diagnostic and '--read-only' not in sys.argv:
+        with (folder/'checks.json').open('x') as f:
+            json.dump(report, f, indent=2)
+            f.write('\n')
+
+
+if __name__ == '__main__':
+    main()
